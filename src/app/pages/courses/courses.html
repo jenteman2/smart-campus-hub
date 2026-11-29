@@ -1,0 +1,124 @@
+<section class="container page">
+  <h1>Courses</h1>
+  <p class="subtitle">Discover the courses offered at ISET Kelibia.</p>
+
+  @if (message) {
+    <p class="message" [ngClass]="typeMessage">{{ message }}</p>
+  }
+
+  @if (isAdmin) {
+    <div class="card">
+      <h2>{{ editing ? 'Edit course' : 'Add a course' }}</h2>
+
+      <form [formGroup]="form" (ngSubmit)="saveCourse()" class="form-grid">
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" type="text" formControlName="title" />
+          @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+            <p class="error field-error">Title is required.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="teacher">Teacher</label>
+          <input id="teacher" type="text" formControlName="teacher" />
+          @if (form.controls.teacher.touched && form.controls.teacher.hasError('required')) {
+            <p class="error field-error">Teacher is required.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="level">Level</label>
+          <select id="level" formControlName="level">
+            <option value="">Choose a level</option>
+            <option value="Year 1">Year 1</option>
+            <option value="Year 2">Year 2</option>
+            <option value="Year 3">Year 3</option>
+          </select>
+          @if (form.controls.level.touched && form.controls.level.hasError('required')) {
+            <p class="error field-error">Level is required.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="credits">Credits</label>
+          <input id="credits" type="number" formControlName="credits" />
+          @if (form.controls.credits.touched && form.controls.credits.hasError('required')) {
+            <p class="error field-error">Number of credits is required.</p>
+          }
+          @if (form.controls.credits.touched && (form.controls.credits.hasError('min') || form.controls.credits.hasError('max'))) {
+            <p class="error field-error">Credits must be between 1 and 10.</p>
+          }
+        </div>
+
+        <div class="field field-wide">
+          <label for="description">Description</label>
+          <textarea id="description" rows="3" formControlName="description"></textarea>
+          @if (form.controls.description.touched && form.controls.description.hasError('required')) {
+            <p class="error field-error">Description is required.</p>
+          }
+          @if (form.controls.description.touched && form.controls.description.hasError('minlength')) {
+            <p class="error field-error">Description must be at least 10 characters long.</p>
+          }
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-success" [disabled]="form.invalid">
+            {{ editing ? 'Save changes' : 'Add' }}
+          </button>
+          @if (editing) {
+            <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Cancel</button>
+          }
+        </div>
+      </form>
+    </div>
+  }
+
+  <div class="card">
+    <div class="filters">
+      <input type="text" [(ngModel)]="search" placeholder="Search by title" aria-label="Search courses" />
+      <select [(ngModel)]="levelFilter" aria-label="Filter by level">
+        <option value="All">All levels</option>
+        <option value="Year 1">Year 1</option>
+        <option value="Year 2">Year 2</option>
+        <option value="Year 3">Year 3</option>
+      </select>
+    </div>
+
+    <div class="courses-grid">
+      @for (course of filteredCourses; track course.id) {
+        <article class="course-card">
+          <div class="course-media">
+            <img [src]="courseImage(course)" [alt]="course.title" loading="lazy" />
+          </div>
+          <div class="course-body">
+            <div class="course-title">
+              <h3>{{ course.title }}</h3>
+              <span
+                class="credits"
+                [ngStyle]="{
+                  'font-weight': course.credits >= 5 ? 'bold' : 'normal',
+                  'font-size': course.credits >= 5 ? '1.15rem' : '0.95rem',
+                  color: course.credits >= 5 ? '#4f46e5' : '#64748b'
+                }"
+              >
+                {{ course.credits }} credits
+              </span>
+            </div>
+            <p class="meta"><span class="badge badge-classroom">{{ course.level }}</span> · {{ course.teacher }}</p>
+            <p>{{ course.description }}</p>
+
+            @if (isAdmin) {
+              <div class="actions">
+                <button type="button" class="btn btn-warning btn-sm" (click)="startEdit(course)">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" (click)="deleteCourse(course)">Delete</button>
+              </div>
+            }
+          </div>
+        </article>
+      } @empty {
+        <p class="empty">No courses.</p>
+      }
+    </div>
+  </div>
+</section>

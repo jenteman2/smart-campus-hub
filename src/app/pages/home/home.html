@@ -1,0 +1,86 @@
+<section class="container page">
+  <!-- Hero -->
+  <div class="hero">
+    <img class="hero-image" src="/images/hero-campus.svg" alt="Illustration of the university campus" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      @if (user) {
+        <span class="hero-tag">Welcome back</span>
+        <h1>Hello {{ user.name }}!</h1>
+        @switch (role) {
+          @case ('student') {
+            <p>Find your courses, campus announcements and classroom reservations at ISET Kelibia.</p>
+          }
+          @case ('teacher') {
+            <p>Publish announcements, book a classroom and keep track of your courses from your space.</p>
+          }
+          @case ('administrator') {
+            <p>Manage announcements, courses and classrooms, and review the admin dashboard.</p>
+          }
+          @default {
+            <p>Welcome to the ISET Kelibia campus portal.</p>
+          }
+        }
+      } @else {
+        <span class="hero-tag">ISET Kelibia</span>
+        <h1>Welcome to Campus Hub</h1>
+        <p>
+          Your campus portal for announcements, courses and classroom reservations.
+        </p>
+        <a routerLink="/login" class="btn btn-primary btn-lg">Sign in to get started</a>
+      }
+    </div>
+  </div>
+
+  <!-- Quick links -->
+  <div class="quick-grid">
+    <a class="quick-card" routerLink="/announcements">
+      <img src="/images/section-inf.svg" alt="" class="quick-image" />
+      <div class="quick-body">
+        <h3>Announcements</h3>
+        <p>Campus news, exams and events.</p>
+      </div>
+    </a>
+    <a class="quick-card" routerLink="/courses">
+      <img src="/images/classroom.svg" alt="" class="quick-image" />
+      <div class="quick-body">
+        <h3>Courses</h3>
+        <p>Explore programs and teachers.</p>
+      </div>
+    </a>
+    <a class="quick-card" routerLink="/rooms">
+      <img src="/images/lab.svg" alt="" class="quick-image" />
+      <div class="quick-body">
+        <h3>Classrooms</h3>
+        <p>Find and book rooms & labs.</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Latest announcements -->
+  <div class="card">
+    <div class="section-header">
+      <h2>Latest announcements</h2>
+      <a routerLink="/announcements" class="link">See all announcements</a>
+    </div>
+
+    @if (message) {
+      <p class="message" [ngClass]="typeMessage">{{ message }}</p>
+    }
+
+    @if (latestAnnouncements.length === 0) {
+      <p class="empty">No announcements available.</p>
+    } @else {
+      <div class="announcements-grid">
+        @for (announcement of latestAnnouncements; track announcement.id) {
+          <article class="announcement-card">
+            <span class="badge" [ngClass]="categoryClass(announcement.category)">{{ announcement.category }}</span>
+            <h3>{{ announcement.title }}</h3>
+            <p class="meta">{{ announcement.date }} · {{ announcement.author }}</p>
+            <p>{{ announcement.content }}</p>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>

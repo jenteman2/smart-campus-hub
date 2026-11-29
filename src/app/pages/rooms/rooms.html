@@ -1,0 +1,161 @@
+<section class="container page">
+  <h1>Classrooms &amp; Labs</h1>
+  <p class="subtitle">Browse available rooms and book a time slot. Every section has its classrooms plus 7 computer labs. Computer Science uses <strong>B</strong>, Mechanical Engineering uses <strong>A</strong>, Process Engineering uses <strong>C</strong>.</p>
+
+  @if (message) {
+    <p class="message" [ngClass]="typeMessage">{{ message }}</p>
+  }
+
+  <!-- Section banners -->
+  <div class="sections-grid">
+    @for (section of sections; track section) {
+      <button
+        type="button"
+        class="section-card"
+        [class.active]="sectionFilter === section"
+        (click)="sectionFilter = section"
+      >
+        <img [src]="sectionImage(section)" [alt]="section" loading="lazy" />
+        <span class="section-name">{{ section }}</span>
+      </button>
+    }
+  </div>
+
+  @if (canReserve) {
+    <div class="card">
+      <h2>Book a room</h2>
+
+      <form [formGroup]="form" (ngSubmit)="reserve()" class="form-grid">
+        <div class="field field-wide">
+          <label for="roomId">Room</label>
+          <select id="roomId" formControlName="roomId">
+            <option [ngValue]="0">Choose a room</option>
+            @for (room of filteredRooms; track room.id) {
+              <option [ngValue]="room.id">{{ room.name }} · {{ room.section }} ({{ room.type }})</option>
+            }
+          </select>
+          @if (form.controls.roomId.touched && form.controls.roomId.invalid) {
+            <p class="error field-error">Please choose a room.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="title">Reservation title</label>
+          <input id="title" type="text" formControlName="title" />
+          @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+            <p class="error field-error">Title is required.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" type="date" [min]="today" formControlName="date" />
+          @if (form.controls.date.touched && form.controls.date.hasError('required')) {
+            <p class="error field-error">Date is required.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="startTime">Start time</label>
+          <input id="startTime" type="time" formControlName="startTime" />
+          @if (form.controls.startTime.touched && form.controls.startTime.hasError('required')) {
+            <p class="error field-error">Start time is required.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="endTime">End time</label>
+          <input id="endTime" type="time" formControlName="endTime" />
+          @if (form.controls.endTime.touched && form.controls.endTime.hasError('required')) {
+            <p class="error field-error">End time is required.</p>
+          }
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-success" [disabled]="form.invalid">Book</button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <div class="card">
+    <div class="section-header">
+      <h2>Rooms</h2>
+      <span class="counter">Total: {{ filteredRooms.length }}</span>
+    </div>
+
+    <div class="filters">
+      <input type="text" [(ngModel)]="roomSearch" placeholder="Search by room name" aria-label="Search rooms" />
+      <select [(ngModel)]="sectionFilter" aria-label="Filter by section">
+        <option value="All">All sections</option>
+        @for (section of sections; track section) {
+          <option [value]="section">{{ section }}</option>
+        }
+      </select>
+      <select [(ngModel)]="typeFilter" aria-label="Filter by room type">
+        <option value="All">All types</option>
+        <option value="Classroom">Classroom</option>
+        <option value="Laboratory">Laboratory</option>
+        <option value="Study room">Study room</option>
+      </select>
+    </div>
+
+    <div class="rooms-grid">
+      @for (room of filteredRooms; track room.id) {
+        <article class="room-card">
+          <div class="room-media">
+            <img [src]="roomImage(room)" [alt]="room.name" loading="lazy" />
+            <span class="badge room-type-badge" [ngClass]="typeClass(room.type)">{{ room.type }}</span>
+          </div>
+          <div class="room-body">
+            <h3>{{ room.name }}</h3>
+            <p class="meta room-section">{{ room.section }}</p>
+            <p class="meta">Capacity: {{ room.capacity }} seats</p>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty">No rooms.</p>
+      }
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Reservations</h2>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Room</th>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Reserved by</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (reservation of reservations; track reservation.id) {
+            <tr>
+              <td>{{ roomName(reservation.roomId) }}</td>
+              <td>{{ reservation.title }}</td>
+              <td>{{ reservation.date }}</td>
+              <td>{{ reservation.startTime }}</td>
+              <td>{{ reservation.endTime }}</td>
+              <td>{{ reservation.reservedBy }}</td>
+              <td class="actions">
+                @if (canDelete(reservation)) {
+                  <button type="button" class="btn btn-danger btn-sm" (click)="deleteReservation(reservation)">Delete</button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty">No reservations.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

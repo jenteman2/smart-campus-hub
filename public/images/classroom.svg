@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#d9a066"/>
+      <stop offset="1" stop-color="#b97a3e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- window -->
+  <rect x="560" y="60" width="180" height="150" rx="8" fill="#bae6fd" stroke="#94a3b8" stroke-width="4"/>
+  <path d="M650 60 L650 210 M560 135 L740 135" stroke="#94a3b8" stroke-width="3"/>
+  <!-- board -->
+  <rect x="60" y="60" width="430" height="180" rx="8" fill="#0f766e"/>
+  <rect x="48" y="48" width="454" height="204" rx="10" fill="#94a3b8"/>
+  <rect x="60" y="60" width="430" height="180" rx="8" fill="#0f766e"/>
+  <g stroke="#ccfbf1" stroke-width="4" stroke-linecap="round" opacity="0.9">
+    <path d="M90 110 L260 110"/>
+    <path d="M90 150 L330 150"/>
+    <path d="M90 190 L200 190"/>
+  </g>
+  <!-- desks -->
+  <g>
+    <rect x="90" y="300" width="150" height="16" rx="4" fill="url(#desk)"/>
+    <rect x="110" y="316" width="12" height="70" fill="#a16207"/>
+    <rect x="210" y="316" width="12" height="70" fill="#a16207"/>
+    <rect x="320" y="300" width="150" height="16" rx="4" fill="url(#desk)"/>
+    <rect x="340" y="316" width="12" height="70" fill="#a16207"/>
+    <rect x="440" y="316" width="12" height="70" fill="#a16207"/>
+    <rect x="550" y="300" width="150" height="16" rx="4" fill="url(#desk)"/>
+    <rect x="570" y="316" width="12" height="70" fill="#a16207"/>
+    <rect x="670" y="316" width="12" height="70" fill="#a16207"/>
+  </g>
+  <!-- chairs -->
+  <g fill="#475569">
+    <rect x="120" y="395" width="90" height="10" rx="3"/>
+    <rect x="350" y="395" width="90" height="10" rx="3"/>
+    <rect x="580" y="395" width="90" height="10" rx="3"/>
+  </g>
+  <!-- students silhouettes -->
+  <g fill="#1e293b" opacity="0.85">
+    <circle cx="165" cy="360" r="10"/><rect x="155" y="370" width="20" height="28" rx="6"/>
+    <circle cx="395" cy="360" r="10"/><rect x="385" y="370" width="20" height="28" rx="6"/>
+    <circle cx="625" cy="360" r="10"/><rect x="615" y="370" width="20" height="28" rx="6"/>
+  </g>
+</svg>

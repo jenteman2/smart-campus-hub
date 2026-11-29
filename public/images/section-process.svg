@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10b981"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <!-- pipes -->
+  <g stroke="#ffffff" stroke-opacity="0.28" stroke-width="14" fill="none" stroke-linecap="round">
+    <path d="M80 120 H300 Q340 120 340 160 V240"/>
+    <path d="M720 280 H500 Q460 280 460 240 V160"/>
+  </g>
+  <!-- flask -->
+  <g transform="translate(330,120)" fill="#ffffff" fill-opacity="0.95">
+    <path d="M50 0 L50 90 L10 200 Q0 235 40 235 L120 235 Q160 235 150 200 L110 90 L110 0 Z"/>
+    <rect x="40" y="-14" width="80" height="18" rx="5"/>
+    <path d="M45 190 Q80 150 115 190 L140 225 Q150 240 120 240 L40 240 Q10 240 20 225 Z" fill="#5eead4"/>
+  </g>
+</svg>

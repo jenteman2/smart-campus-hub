@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fef3c7"/>
+      <stop offset="1" stop-color="#fff7ed"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- bookshelf -->
+  <rect x="540" y="90" width="200" height="300" rx="6" fill="#92400e"/>
+  <g>
+    <rect x="555" y="110" width="30" height="60" fill="#ef4444"/>
+    <rect x="590" y="105" width="26" height="65" fill="#3b82f6"/>
+    <rect x="620" y="112" width="34" height="58" fill="#22c55e"/>
+    <rect x="555" y="200" width="44" height="55" fill="#f59e0b"/>
+    <rect x="605" y="205" width="28" height="50" fill="#a855f7"/>
+    <rect x="560" y="290" width="90" height="40" fill="#64748b"/>
+  </g>
+  <!-- table -->
+  <rect x="90" y="300" width="380" height="18" rx="4" fill="#b45309"/>
+  <rect x="110" y="318" width="14" height="90" fill="#92400e"/>
+  <rect x="436" y="318" width="14" height="90" fill="#92400e"/>
+  <!-- laptop -->
+  <rect x="200" y="250" width="150" height="46" rx="4" fill="#1e293b"/>
+  <rect x="205" y="254" width="140" height="38" rx="2" fill="#0ea5e9"/>
+  <path d="M195 296 L355 296 L365 302 L185 302 Z" fill="#475569"/>
+  <!-- notes -->
+  <rect x="130" y="262" width="55" height="40" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M140 275 L175 275 M140 285 L170 285" stroke="#94a3b8" stroke-width="2"/>
+  <!-- coffee -->
+  <rect x="400" y="270" width="30" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M430 278 Q445 285 430 295" stroke="#cbd5e1" stroke-width="3" fill="none"/>
+</svg>

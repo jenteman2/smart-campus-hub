@@ -17,31 +17,31 @@ export class Login {
   private cdr = inject(ChangeDetectorRef);
 
   email = '';
-  motDePasse = '';
+  password = '';
   message = '';
   typeMessage = '';
 
-  // Connecter l'utilisateur avec les identifiants du formulaire
-  connecter(f: NgForm): void {
+  /** Sign in with the form credentials. */
+  signIn(f: NgForm): void {
     if (f.invalid) {
       return;
     }
 
     this.message = '';
-    this.auth.login(this.email, this.motDePasse).subscribe({
-      next: (resultat: User[]) => {
-        if (resultat.length === 1) {
-          this.auth.setUtilisateur(resultat[0]);
-          this.router.navigate(['/accueil']);
+    this.auth.login(this.email, this.password).subscribe({
+      next: (result: User[]) => {
+        if (result.length === 1) {
+          this.auth.setUser(result[0]);
+          this.router.navigate(['/home']);
         } else {
           this.typeMessage = 'error';
-          this.message = 'Email ou mot de passe incorrect.';
+          this.message = 'Incorrect email or password.';
           this.cdr.markForCheck();
         }
       },
       error: () => {
         this.typeMessage = 'error';
-        this.message = 'Serveur indisponible. Lancez json-server.';
+        this.message = 'Server unavailable. Please start json-server.';
         this.cdr.markForCheck();
       }
     });

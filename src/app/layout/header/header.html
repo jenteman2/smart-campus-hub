@@ -1,34 +1,35 @@
-<header class="entete">
-  <div class="conteneur barre-navigation">
-    <a routerLink="/accueil" class="logo">Campus Hub</a>
+<header class="site-header">
+  <div class="container nav-bar">
+    <a routerLink="/home" class="logo" aria-label="Campus Hub home">
+      <img src="/images/logo.svg" alt="" class="logo-mark" width="34" height="34" />
+      <span>Campus<span class="logo-accent">Hub</span></span>
+    </a>
 
-    <nav class="navigation">
-      <a routerLink="/accueil">Accueil</a>
-      <a routerLink="/annonces">Annonces</a>
-      <a routerLink="/cours">Cours</a>
-      <a routerLink="/salles">Salles</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/announcements" routerLinkActive="active">Announcements</a>
+      <a routerLink="/courses" routerLinkActive="active">Courses</a>
+      <a routerLink="/rooms" routerLinkActive="active">Classrooms</a>
 
-      @if (role === 'administrateur') {
-        <a routerLink="/dashboard">Tableau de bord</a>
+      @if (role === 'administrator') {
+        <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
       }
 
-      @if (!utilisateur) {
-        <a routerLink="/login">Connexion</a>
+      @if (!user) {
+        <a routerLink="/login" class="btn btn-primary btn-sm">Sign in</a>
       } @else {
         <span class="session">
-          Bonjour {{ utilisateur.nom }}
-          (
-          <span class="badge" [ngClass]="classeBadge">
+          <span class="session-name">Hi, {{ user.name }}</span>
+          <span class="badge" [ngClass]="badgeClass">
             @switch (role) {
-              @case ('etudiant') { etudiant }
-              @case ('enseignant') { enseignant }
-              @case ('administrateur') { administrateur }
-              @default { invité }
+              @case ('student') { Student }
+              @case ('teacher') { Teacher }
+              @case ('administrator') { Administrator }
+              @default { Guest }
             }
           </span>
-          )
         </span>
-        <button type="button" class="bouton bouton-rouge" (click)="deconnecter()">Déconnexion</button>
+        <button type="button" class="btn btn-danger btn-sm" (click)="signOut()">Sign out</button>
       }
     </nav>
   </div>

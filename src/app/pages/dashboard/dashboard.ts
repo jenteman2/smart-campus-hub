@@ -1,14 +1,14 @@
 import { NgClass, NgStyle } from '@angular/common';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
-import { Annonce } from '../../models/annonce';
-import { Cours } from '../../models/cours';
+import { Announcement } from '../../models/announcement';
+import { Course } from '../../models/course';
 import { Reservation } from '../../models/reservation';
-import { Salle } from '../../models/salle';
-import { AnnonceApi } from '../../services/annonce-api';
+import { Room } from '../../models/room';
+import { AnnouncementApi } from '../../services/announcement-api';
 import { AuthService } from '../../services/auth';
-import { CoursApi } from '../../services/cours-api';
+import { CourseApi } from '../../services/course-api';
 import { ReservationApi } from '../../services/reservation-api';
-import { SalleApi } from '../../services/salle-api';
+import { RoomApi } from '../../services/room-api';
 
 @Component({
   selector: 'app-dashboard',
@@ -17,126 +17,111 @@ import { SalleApi } from '../../services/salle-api';
   templateUrl: './dashboard.html',
 })
 export class Dashboard {
-  private annonceApi = inject(AnnonceApi);
-  private coursApi = inject(CoursApi);
-  private salleApi = inject(SalleApi);
+  private announcementApi = inject(AnnouncementApi);
+  private courseApi = inject(CourseApi);
+  private roomApi = inject(RoomApi);
   private reservationApi = inject(ReservationApi);
   private auth = inject(AuthService);
   private cdr = inject(ChangeDetectorRef);
 
-  annonces: Annonce[] = [];
-  cours: Cours[] = [];
-  salles: Salle[] = [];
+  announcements: Announcement[] = [];
+  courses: Course[] = [];
+  rooms: Room[] = [];
   reservations: Reservation[] = [];
   message = '';
   typeMessage = '';
-  niveaux = ['L1', 'L2', 'L3'];
+  levels = ['Year 1', 'Year 2', 'Year 3'];
 
-  // Charger toutes les données utiles au tableau de bord
+  /** Load all data needed by the dashboard. */
   constructor() {
-    if (this.estAdmin) {
-      this.chargerDonnees();
+    if (this.isAdmin) {
+      this.loadData();
     }
   }
 
-  // Réserver le tableau de bord à l'administrateur
-  get estAdmin(): boolean {
-    return this.auth.aRole('administrateur');
+  /** Dashboard is reserved for administrators. */
+  get isAdmin(): boolean {
+    return this.auth.hasRole('administrator');
   }
 
-  // Statistiques simples
-  get totalAnnonces(): number {
-    return this.annonces.length;
-  }
+  // ---- Simple statistics ----
+  get totalAnnouncements(): number { return this.announcements.length; }
+  get totalCourses(): number { return this.courses.length; }
+  get totalRooms(): number { return this.rooms.length; }
+  get totalReservations(): number { return this.reservations.length; }
 
-  get totalCours(): number {
-    return this.cours.length;
-  }
-
-  get totalSalles(): number {
-    return this.salles.length;
-  }
-
-  get totalReservations(): number {
-    return this.reservations.length;
-  }
-
-  // Nombre maximal de réservations pour une salle
-  get maxReservationsParSalle(): number {
+  /** Highest number of reservations for a single room. */
+  get maxReservationsPerRoom(): number {
     let maximum = 1;
-    for (const salle of this.salles) {
-      maximum = Math.max(maximum, this.compterReservations(salle.id));
+    for (const room of this.rooms) {
+      maximum = Math.max(maximum, this.countReservations(room.id));
     }
     return maximum;
   }
 
-  // Nombre maximal de cours pour un niveau
-  get maxCoursParNiveau(): number {
+  /** Highest number of courses for a single level. */
+  get maxCoursesPerLevel(): number {
     let maximum = 1;
-    for (const niveau of this.niveaux) {
-      maximum = Math.max(maximum, this.compterNiveau(niveau));
+    for (const level of this.levels) {
+      maximum = Math.max(maximum, this.countLevel(level));
     }
     return maximum;
   }
 
-  // Charger les annonces, cours, salles et réservations
-  chargerDonnees(): void {
-    this.annonceApi.getAnnonces().subscribe({
-      next: (donnees: Annonce[]) => { this.annonces = donnees; this.cdr.markForCheck(); },
-      error: () => { this.afficherErreur(); }
+  /** Load announcements, courses, rooms and reservations. */
+  loadData(): void {
+    this.announcementApi.getAnnouncements().subscribe({
+      next: (data: Announcement[]) => { this.announcements = data; this.cdr.markForCheck(); },
+      error: () => { this.showError(); }
     });
 
-    this.coursApi.getCours().subscribe({
-      next: (donnees: Cours[]) => { this.cours = donnees; this.cdr.markForCheck(); },
-      error: () => { this.afficherErreur(); }
+    this.courseApi.getCourses().subscribe({
+      next: (data: Course[]) => { this.courses = data; this.cdr.markForCheck(); },
+      error: () => { this.showError(); }
     });
 
-    this.salleApi.getSalles().subscribe({
-      next: (donnees: Salle[]) => { this.salles = donnees; this.cdr.markForCheck(); },
-      error: () => { this.afficherErreur(); }
+    this.roomApi.getRooms().subscribe({
+      next: (data: Room[]) => { this.rooms = data; this.cdr.markForCheck(); },
+      error: () => { this.showError(); }
     });
 
     this.reservationApi.getReservations().subscribe({
-      next: (donnees: Reservation[]) => { this.reservations = donnees; this.cdr.markForCheck(); },
-      error: () => { this.afficherErreur(); }
+      next: (data: Reservation[]) => { this.reservations = data; this.cdr.markForCheck(); },
+      error: () => { this.showError(); }
     });
   }
 
-  // Afficher un message d'erreur si json-server est arrêté
-  afficherErreur(): void {
+  /** Show an error message if json-server is stopped. */
+  showError(): void {
     this.typeMessage = 'error';
-    this.message = 'Impossible de charger les statistiques. Lancez json-server.';
+    this.message = 'Unable to load statistics. Please start json-server.';
     this.cdr.markForCheck();
   }
 
-  // Compter les réservations d'une salle
-  compterReservations(salleId: number): number {
-    return this.reservations.filter((reservation: Reservation) => reservation.salleId === salleId).length;
+  /** Count reservations for a room. */
+  countReservations(roomId: number): number {
+    return this.reservations.filter((reservation: Reservation) => reservation.roomId === roomId).length;
   }
 
-  // Largeur de la barre d'une salle en pourcentage
-  pourcentageSalle(salleId: number): number {
-    return (this.compterReservations(salleId) / this.maxReservationsParSalle) * 100;
+  /** Bar width (percentage) for a room. */
+  roomPercentage(roomId: number): number {
+    return (this.countReservations(roomId) / this.maxReservationsPerRoom) * 100;
   }
 
-  // Compter les cours d'un niveau
-  compterNiveau(niveau: string): number {
-    return this.cours.filter((cours: Cours) => cours.niveau === niveau).length;
+  /** Count courses for a level. */
+  countLevel(level: string): number {
+    return this.courses.filter((course: Course) => course.level === level).length;
   }
 
-  // Largeur de la barre d'un niveau en pourcentage
-  pourcentageNiveau(niveau: string): number {
-    return (this.compterNiveau(niveau) / this.maxCoursParNiveau) * 100;
+  /** Bar width (percentage) for a level. */
+  levelPercentage(level: string): number {
+    return (this.countLevel(level) / this.maxCoursesPerLevel) * 100;
   }
 
-  // Choisir la couleur de la barre selon l'utilisation
-  classeBarre(valeur: number): string {
-    if (valeur >= 4) {
-      return 'barre-haute';
-    }
-    if (valeur >= 2) {
-      return 'barre-moyenne';
-    }
-    return 'barre-faible';
+  /** Bar color based on usage. */
+  barClass(value: number): string {
+    if (value >= 4) return 'bar-high';
+    if (value >= 2) return 'bar-medium';
+    return 'bar-low';
   }
 }

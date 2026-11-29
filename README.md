@@ -1,85 +1,104 @@
 # Campus Hub
 
-Campus Hub est une mini-application web de campus pour l'ISET Kélibia, réalisée dans le cadre de l'atelier « Framework côté client ». Elle est développée avec Angular 22 (composants standalone) et utilise json-server comme API REST fictive.
+Campus Hub is a small web campus application for **ISET Kelibia**, built with **Angular 22** (standalone components) and **json-server** as a fake REST API. Everything in the app is in English.
 
-## Fonctionnalités
+## Features
 
-### Étudiant
+### Student
 
-- Consulter les annonces, les cours, les salles et les réservations.
-- Voir les dernières annonces sur la page d'accueil.
-- Rechercher, filtrer et trier les annonces.
+- View announcements, courses, classrooms and reservations.
+- See the latest announcements on the home page.
+- Search, filter and sort announcements.
 
-### Enseignant
+### Teacher
 
-- Toutes les fonctionnalités de l'étudiant.
-- Ajouter, modifier et supprimer des annonces.
-- Réserver une salle (avec détection des conflits de créneaux).
-- Supprimer ses propres réservations.
+- Everything a student can do.
+- Add, edit and delete announcements.
+- Book a classroom / lab (with time-slot conflict detection).
+- Delete their own reservations.
 
-### Administrateur
+### Administrator
 
-- Toutes les fonctionnalités de l'enseignant.
-- Ajouter, modifier et supprimer des cours.
-- Supprimer toutes les réservations.
-- Consulter le tableau de bord (statistiques et barres CSS).
+- Everything a teacher can do.
+- Add, edit and delete courses.
+- Delete all reservations.
+- View the dashboard (statistics and CSS bars).
 
-### Visiteur (non connecté)
+### Visitor (not signed in)
 
-- Page d'accueil, liste des cours et liste des salles/réservations.
-- Un message l'invite à se connecter pour consulter les annonces.
+- Home page, course list, classroom list and reservations.
+- A message invites signing in to view announcements.
 
-## Comptes de démonstration
+## Classrooms & sections
 
-| Rôle | Email | Mot de passe |
+Every academic section has classrooms plus **7 computer labs** (Computer Lab 1–7). The classroom name prefix depends on the section:
+
+- **Computer Science (INF)** — classrooms **B01–B14** and **B101–B114**
+- **Mechanical Engineering (A)** — classrooms **A01–A14** and **A101–A114**
+- **Industrial Process Engineering (C)** — classrooms **C01–C14** and **C101–C114**
+
+Sections:
+
+| Section | Name | Room prefix |
 | --- | --- | --- |
-| administrateur | admin@campus.tn | admin123 |
-| enseignant | enseignant@campus.tn | ens123 |
-| etudiant | etudiant@campus.tn | etu123 |
+| **INF** | Computer Science | B |
+| **A** | Mechanical Engineering | A |
+| **C** | Industrial Process Engineering | C |
 
-> Les mots de passe sont stockés en clair dans `db.json` : il s'agit uniquement d'une connexion simulée pour un projet de cours, sans sécurité réelle.
+## Demo accounts
 
-## Lancer le projet
+| Role | Email | Password |
+| --- | --- | --- |
+| administrator | admin@campus.tn | admin123 |
+| teacher | teacher@campus.tn | teacher123 |
+| student | student@campus.tn | student123 |
 
-Deux terminaux sont nécessaires à la racine du projet. Installer d'abord les dépendances :
+> Passwords are stored in plain text in `db.json`: this is a simulated login for a course project, with no real security.
+
+## Run the project
+
+Two terminals are needed at the project root. Install dependencies first:
 
 ```bash
 npm install
 ```
 
-**Terminal 1 — API json-server (port 3000)**
+**Terminal 1 — json-server API (port 3000)**
 
 ```bash
 npm run api
 ```
 
-**Terminal 2 — Application Angular (port 4200)**
+**Terminal 2 — Angular app (port 4200)**
 
 ```bash
 npm start
 ```
 
-Ouvrir ensuite [http://localhost:4200](http://localhost:4200). L'API est disponible sur [http://localhost:3000](http://localhost:3000) (par exemple `http://localhost:3000/annonces`).
+Then open [http://localhost:4200](http://localhost:4200). The API is available at [http://localhost:3000](http://localhost:3000) (for example `http://localhost:3000/rooms`).
 
-Pour compiler le projet :
+To build the project:
 
 ```bash
 npm run build
 ```
 
-## Structure du projet
+## Project structure
 
 ```text
 campus-hub/
-├── db.json                     # Données de json-server (users, annonces, cours, salles, reservations)
-├── src/
-│   ├── styles.css              # Styles partagés (boutons, tableaux, messages, badges, responsive)
-│   └── app/
-│       ├── app.ts / app.html    # Composant racine : header, router-outlet, footer
-│       ├── app.config.ts        # provideRouter + provideHttpClient
-│       ├── app.routes.ts        # Toutes les routes de l'application
-│       ├── models/              # Interfaces TypeScript (user, annonce, cours, salle, reservation)
-│       ├── services/            # Accès HTTP (annonce-api, cours-api, salle-api, reservation-api, auth)
-│       ├── layout/              # Composants header et footer
-│       └── pages/               # login, accueil, annonces, cours, salles, dashboard
+├── db.json                     # json-server data (users, announcements, courses, rooms, reservations)
+├── public/
+│   ├── favicon.ico
+│   └── images/                 # app images (SVG): hero, classrooms, labs, sections, logo…
+└── src/
+    ├── styles.css              # global design system (tokens, buttons, cards, tables, forms, images, responsive)
+    └── app/
+        ├── app.ts / app.html   # root component: header, router-outlet, footer
+        ├── app.config.ts       # provideRouter + provideHttpClient
+        ├── app.routes.ts       # all application routes
+        ├── models/             # TypeScript interfaces (user, announcement, course, room, reservation)
+        ├── services/           # HTTP access (announcement-api, course-api, room-api, reservation-api, auth)
+        ├── layout/             # header and footer components
+        └── pages/              # login, home, announcements, courses, rooms, dashboard
 ```

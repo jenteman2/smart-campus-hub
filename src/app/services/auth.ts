@@ -1,48 +1,50 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { Observable } from 'rxjs';
-import { User } from '../models/user';
+import { User, UserRole } from '../models/user';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private http = inject(HttpClient);
   private apiUrl = 'http://localhost:3000/users';
 
-  // Utilisateur connecté (petit état d'interface avec un signal)
-  utilisateur = signal<User | null>(null);
+  /** Currently signed-in user (a small reactive state holder). */
+  user = signal<User | null>(null);
 
-  // Restaurer l'utilisateur depuis le navigateur au démarrage
+  /** Restore the user from the browser on startup. */
   constructor() {
-    const donnees = localStorage.getItem('campusUser');
-    if (donnees) {
-      this.utilisateur.set(JSON.parse(donnees) as User);
+    const stored = localStorage.getItem('campusUser');
+    if (stored) {
+      this.user.set(JSON.parse(stored) as User);
     }
   }
 
-  // Vérifier les identifiants dans json-server
-  login(email: string, motDePasse: string): Observable<User[]> {
-    return this.http.get<User[]>(`${this.apiUrl}?email=${encodeURIComponent(email)}&motDePasse=${encodeURIComponent(motDePasse)}`);
+  /** Verify credentials against json-server. */
+  login(email: string, password: string): Observable<User[]> {
+    return this.http.get<User[]>(
+      `${this.apiUrl}?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+    );
   }
 
-  // Enregistrer l'utilisateur connecté en mémoire et dans le navigateur
-  setUtilisateur(user: User): void {
-    this.utilisateur.set(user);
+  /** Save the signed-in user in memory and in the browser. */
+  setUser(user: User): void {
+    this.user.set(user);
     localStorage.setItem('campusUser', JSON.stringify(user));
   }
 
-  // Déconnecter l'utilisateur
+  /** Sign out the current user. */
   logout(): void {
-    this.utilisateur.set(null);
+    this.user.set(null);
     localStorage.removeItem('campusUser');
   }
 
-  // Tester si un utilisateur est connecté
-  estConnecte(): boolean {
-    return this.utilisateur() !== null;
+  /** Whether a user is signed in. */
+  isLoggedIn(): boolean {
+    return this.user() !== null;
   }
 
-  // Tester le rôle de l'utilisateur connecté
-  aRole(role: User['role']): boolean {
-    return this.utilisateur()?.role === role;
+  /** Whether the signed-in user has the given role. */
+  hasRole(role: UserRole): boolean {
+    return this.user()?.role === role;
   }
 }

@@ -1,7 +1,83 @@
-.navigation .bouton {
-  padding: 7px 12px;
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(2, 6, 23, 0.25);
 }
 
-.navigation a {
-  font-weight: 500;
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.logo-accent {
+  color: var(--accent, #38bdf8);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: #cbd5e1;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.nav a:hover {
+  color: #fff;
+  background: rgba(148, 163, 184, 0.16);
+  text-decoration: none;
+}
+
+.nav a.active {
+  color: #fff;
+  background: rgba(56, 189, 248, 0.18);
+}
+
+.session {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 6px;
+}
+
+.session-name {
+  font-size: 0.9rem;
+  color: #e2e8f0;
+}
+
+@media (max-width: 860px) {
+  .nav-bar {
+    justify-content: center;
+  }
 }

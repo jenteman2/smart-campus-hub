@@ -1,0 +1,120 @@
+<section class="container page">
+  @if (user) {
+    <h1>Announcements</h1>
+    <p class="subtitle">All the latest news from campus life.</p>
+
+    @if (message) {
+      <p class="message" [ngClass]="typeMessage">{{ message }}</p>
+    }
+
+    @if (canManage) {
+      <div class="card">
+        <h2>{{ editing ? 'Edit announcement' : 'Add an announcement' }}</h2>
+
+        <form #f="ngForm" (ngSubmit)="saveAnnouncement()" class="form-grid">
+          <div class="field">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" [(ngModel)]="title" required #titleField="ngModel" />
+            @if (titleField.invalid && (titleField.touched || f.submitted)) {
+              <p class="error field-error">Title is required.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" [(ngModel)]="category" required>
+              <option value="Exam">Exam</option>
+              <option value="Event">Event</option>
+              <option value="Administrative">Administrative</option>
+            </select>
+          </div>
+
+          <div class="field field-wide">
+            <label for="content">Content</label>
+            <textarea id="content" name="content" rows="3" [(ngModel)]="content" required minlength="10" #contentField="ngModel"></textarea>
+            @if (contentField.invalid && (contentField.touched || f.submitted)) {
+              <p class="error field-error">Content must be at least 10 characters long.</p>
+            }
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-success" [disabled]="f.invalid">
+              {{ editing ? 'Save changes' : 'Add' }}
+            </button>
+            @if (editing) {
+              <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Cancel</button>
+            }
+          </div>
+        </form>
+      </div>
+    }
+
+    <div class="card">
+      <div class="section-header">
+        <h2>Announcement list</h2>
+        <span class="counter">Total: {{ announcementCount }}</span>
+      </div>
+
+      <div class="filters">
+        <input type="text" [(ngModel)]="search" placeholder="Search by title or content" aria-label="Search announcements" />
+        <select [(ngModel)]="categoryFilter" aria-label="Filter by category">
+          <option value="All">All categories</option>
+          <option value="Exam">Exam</option>
+          <option value="Event">Event</option>
+          <option value="Administrative">Administrative</option>
+        </select>
+        <select [(ngModel)]="dateSort" aria-label="Sort by date">
+          <option value="desc">Newest first</option>
+          <option value="asc">Oldest first</option>
+        </select>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Content</th>
+              <th>Category</th>
+              <th>Author</th>
+              <th>Date</th>
+              @if (canManage) {
+                <th>Actions</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (announcement of filteredAnnouncements; track announcement.id) {
+              <tr>
+                <td><strong>{{ announcement.title }}</strong></td>
+                <td>{{ announcement.content }}</td>
+                <td>
+                  <span class="badge" [ngClass]="categoryClass(announcement.category)">{{ announcement.category }}</span>
+                </td>
+                <td>{{ announcement.author }}</td>
+                <td>{{ announcement.date }}</td>
+                @if (canManage) {
+                  <td class="actions">
+                    <button type="button" class="btn btn-warning btn-sm" (click)="startEdit(announcement)">Edit</button>
+                    <button type="button" class="btn btn-danger btn-sm" (click)="deleteAnnouncement(announcement)">Delete</button>
+                  </td>
+                }
+              </tr>
+            } @empty {
+              <tr>
+                <td [attr.colspan]="canManage ? 6 : 5" class="empty">No announcements.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  } @else {
+    <div class="card login-prompt">
+      <img src="/images/section-inf.svg" alt="" class="login-prompt-image" />
+      <h1>Announcements</h1>
+      <p>Please sign in to view announcements.</p>
+      <a routerLink="/login" class="btn btn-success">Sign in</a>
+    </div>
+  }
+</section>

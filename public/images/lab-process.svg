@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#064e3b"/>
+      <stop offset="1" stop-color="#022c22"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- pipes -->
+  <g stroke="#34d399" stroke-width="16" fill="none" stroke-linecap="round" opacity="0.85">
+    <path d="M80 140 H300 Q340 140 340 180 V300"/>
+    <path d="M720 360 H500 Q460 360 460 320 V200"/>
+  </g>
+  <!-- reactor vessel -->
+  <g>
+    <rect x="330" y="180" width="140" height="200" rx="20" fill="#d1fae5"/>
+    <rect x="330" y="180" width="140" height="70" rx="20" fill="#10b981" opacity="0.5"/>
+    <rect x="320" y="160" width="160" height="24" rx="6" fill="#a7f3d0"/>
+    <rect x="380" y="120" width="40" height="44" rx="4" fill="#a7f3d0"/>
+  </g>
+  <!-- control panel -->
+  <g transform="translate(560,180)">
+    <rect width="150" height="120" rx="8" fill="#0f172a"/>
+    <circle cx="35" cy="35" r="12" fill="#22c55e"/>
+    <circle cx="75" cy="35" r="12" fill="#f59e0b"/>
+    <circle cx="115" cy="35" r="12" fill="#ef4444"/>
+    <rect x="20" y="65" width="110" height="30" rx="4" fill="#1e293b"/>
+  </g>
+</svg>

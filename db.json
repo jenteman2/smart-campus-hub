@@ -1,31 +1,867 @@
 {
   "users": [
-    { "id": 1, "nom": "Admin Campus", "email": "admin@campus.tn", "motDePasse": "admin123", "role": "administrateur" },
-    { "id": 2, "nom": "Hana Ben Dhafer", "email": "enseignant@campus.tn", "motDePasse": "ens123", "role": "enseignant" },
-    { "id": 3, "nom": "Sami Trabelsi", "email": "etudiant@campus.tn", "motDePasse": "etu123", "role": "etudiant" }
+    {
+      "id": 1,
+      "name": "Campus Admin",
+      "email": "admin@campus.tn",
+      "password": "admin123",
+      "role": "administrator"
+    },
+    {
+      "id": 2,
+      "name": "Hana Ben Dhafer",
+      "email": "teacher@campus.tn",
+      "password": "teacher123",
+      "role": "teacher"
+    },
+    {
+      "id": 3,
+      "name": "Sami Trabelsi",
+      "email": "student@campus.tn",
+      "password": "student123",
+      "role": "student"
+    }
   ],
-  "annonces": [
-    { "id": 1, "titre": "Examen final de Développement Web", "contenu": "L'examen final aura lieu le 20 décembre dans la salle A1. Apportez votre support de cours.", "categorie": "Examen", "auteur": "Hana Ben Dhafer", "date": "2026-11-15" },
-    { "id": 2, "titre": "Journée portes ouvertes", "contenu": "L'ISET Kélibia organise une journée portes ouvertes pour les nouveaux étudiants.", "categorie": "Événement", "auteur": "Admin Campus", "date": "2026-11-12" },
-    { "id": 3, "titre": "Inscription au club informatique", "contenu": "Les inscriptions au club informatique sont ouvertes jusqu'à la fin du mois.", "categorie": "Administratif", "auteur": "Admin Campus", "date": "2026-11-10" },
-    { "id": 4, "titre": "Rattrapage pour les absents", "contenu": "Une session de rattrapage est prévue pour les étudiants absents au contrôle continu.", "categorie": "Examen", "auteur": "Hana Ben Dhafer", "date": "2026-11-05" }
+  "announcements": [
+    {
+      "id": 1,
+      "title": "Web Development Final Exam",
+      "content": "The final exam will take place on December 20 in room B01. Please bring your course notes.",
+      "category": "Exam",
+      "author": "Hana Ben Dhafer",
+      "date": "2026-11-15"
+    },
+    {
+      "id": 2,
+      "title": "Open Day",
+      "content": "ISET Kelibia is hosting an open day for new students.",
+      "category": "Event",
+      "author": "Campus Admin",
+      "date": "2026-11-12"
+    },
+    {
+      "id": 3,
+      "title": "Computer Science Club Registration",
+      "content": "Registration for the computer science club is open until the end of the month.",
+      "category": "Administrative",
+      "author": "Campus Admin",
+      "date": "2026-11-10"
+    },
+    {
+      "id": 4,
+      "title": "Makeup Session for Absentees",
+      "content": "A makeup session is scheduled for students who were absent from the continuous assessment.",
+      "category": "Exam",
+      "author": "Hana Ben Dhafer",
+      "date": "2026-11-05"
+    }
   ],
-  "cours": [
-    { "id": 1, "intitule": "Développement Web", "enseignant": "Hana Ben Dhafer", "niveau": "L3", "credits": 6, "description": "HTML, CSS, JavaScript et Angular pour construire des applications modernes." },
-    { "id": 2, "intitule": "Algorithmique et Structures de Données", "enseignant": "Mohamed Ali", "niveau": "L1", "credits": 5, "description": "Bases de l'algorithmique, complexité, listes, piles et files." },
-    { "id": 3, "intitule": "Base de données", "enseignant": "Leila Khelifa", "niveau": "L2", "credits": 4, "description": "Modélisation relationnelle, SQL et conception de bases de données." },
-    { "id": 4, "intitule": "Réseaux informatiques", "enseignant": "Karim Sassi", "niveau": "L2", "credits": 3, "description": "Protocoles TCP/IP, adressage et architecture des réseaux." },
-    { "id": 5, "intitule": "Mathématiques discrètes", "enseignant": "Sonia Mejri", "niveau": "L1", "credits": 2, "description": "Logique, ensembles, graphes et démonstrations mathématiques." }
+  "courses": [
+    {
+      "id": 1,
+      "title": "Web Development",
+      "teacher": "Hana Ben Dhafer",
+      "level": "Year 3",
+      "credits": 6,
+      "description": "HTML, CSS, JavaScript and Angular for building modern applications."
+    },
+    {
+      "id": 2,
+      "title": "Algorithms and Data Structures",
+      "teacher": "Mohamed Ali",
+      "level": "Year 1",
+      "credits": 5,
+      "description": "Fundamentals of algorithms, complexity, lists, stacks and queues."
+    },
+    {
+      "id": 3,
+      "title": "Databases",
+      "teacher": "Leila Khelifa",
+      "level": "Year 2",
+      "credits": 4,
+      "description": "Relational modeling, SQL and database design."
+    },
+    {
+      "id": 4,
+      "title": "Computer Networks",
+      "teacher": "Karim Sassi",
+      "level": "Year 2",
+      "credits": 3,
+      "description": "TCP/IP protocols, addressing and network architecture."
+    },
+    {
+      "id": 5,
+      "title": "Discrete Mathematics",
+      "teacher": "Sonia Mejri",
+      "level": "Year 1",
+      "credits": 2,
+      "description": "Logic, sets, graphs and mathematical proofs."
+    }
   ],
-  "salles": [
-    { "id": 1, "nom": "Salle A1", "type": "Cours", "capacite": 60 },
-    { "id": 2, "nom": "Salle B2", "type": "Cours", "capacite": 40 },
-    { "id": 3, "nom": "Laboratoire Info 1", "type": "Laboratoire", "capacite": 30 },
-    { "id": 4, "nom": "Salle d'étude C", "type": "Étude", "capacite": 20 }
+  "rooms": [
+    {
+      "id": 1,
+      "name": "B01",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 2,
+      "name": "B02",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 3,
+      "name": "B03",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 4,
+      "name": "B04",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 5,
+      "name": "B05",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 6,
+      "name": "B06",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 7,
+      "name": "B07",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 8,
+      "name": "B08",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 9,
+      "name": "B09",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 10,
+      "name": "B10",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 11,
+      "name": "B11",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 12,
+      "name": "B12",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 13,
+      "name": "B13",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 14,
+      "name": "B14",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 15,
+      "name": "B101",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 16,
+      "name": "B102",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 17,
+      "name": "B103",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 18,
+      "name": "B104",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 19,
+      "name": "B105",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 20,
+      "name": "B106",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 21,
+      "name": "B107",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 22,
+      "name": "B108",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 23,
+      "name": "B109",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 24,
+      "name": "B110",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 25,
+      "name": "B111",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 26,
+      "name": "B112",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 27,
+      "name": "B113",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 28,
+      "name": "B114",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 29,
+      "name": "Computer Lab 1",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 30,
+      "name": "Computer Lab 2",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 31,
+      "name": "Computer Lab 3",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 32,
+      "name": "Computer Lab 4",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 33,
+      "name": "Computer Lab 5",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 34,
+      "name": "Computer Lab 6",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 35,
+      "name": "Computer Lab 7",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "INF - Computer Science"
+    },
+    {
+      "id": 36,
+      "name": "A01",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 37,
+      "name": "A02",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 38,
+      "name": "A03",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 39,
+      "name": "A04",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 40,
+      "name": "A05",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 41,
+      "name": "A06",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 42,
+      "name": "A07",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 43,
+      "name": "A08",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 44,
+      "name": "A09",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 45,
+      "name": "A10",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 46,
+      "name": "A11",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 47,
+      "name": "A12",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 48,
+      "name": "A13",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 49,
+      "name": "A14",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 50,
+      "name": "A101",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 51,
+      "name": "A102",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 52,
+      "name": "A103",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 53,
+      "name": "A104",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 54,
+      "name": "A105",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 55,
+      "name": "A106",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 56,
+      "name": "A107",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 57,
+      "name": "A108",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 58,
+      "name": "A109",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 59,
+      "name": "A110",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 60,
+      "name": "A111",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 61,
+      "name": "A112",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 62,
+      "name": "A113",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 63,
+      "name": "A114",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 64,
+      "name": "Computer Lab 1",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 65,
+      "name": "Computer Lab 2",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 66,
+      "name": "Computer Lab 3",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 67,
+      "name": "Computer Lab 4",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 68,
+      "name": "Computer Lab 5",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 69,
+      "name": "Computer Lab 6",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 70,
+      "name": "Computer Lab 7",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "A - Mechanical Engineering"
+    },
+    {
+      "id": 71,
+      "name": "C01",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 72,
+      "name": "C02",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 73,
+      "name": "C03",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 74,
+      "name": "C04",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 75,
+      "name": "C05",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 76,
+      "name": "C06",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 77,
+      "name": "C07",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 78,
+      "name": "C08",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 79,
+      "name": "C09",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 80,
+      "name": "C10",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 81,
+      "name": "C11",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 82,
+      "name": "C12",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 83,
+      "name": "C13",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 84,
+      "name": "C14",
+      "type": "Classroom",
+      "capacity": 40,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 85,
+      "name": "C101",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 86,
+      "name": "C102",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 87,
+      "name": "C103",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 88,
+      "name": "C104",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 89,
+      "name": "C105",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 90,
+      "name": "C106",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 91,
+      "name": "C107",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 92,
+      "name": "C108",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 93,
+      "name": "C109",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 94,
+      "name": "C110",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 95,
+      "name": "C111",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 96,
+      "name": "C112",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 97,
+      "name": "C113",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 98,
+      "name": "C114",
+      "type": "Classroom",
+      "capacity": 30,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 99,
+      "name": "Computer Lab 1",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 100,
+      "name": "Computer Lab 2",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 101,
+      "name": "Computer Lab 3",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 102,
+      "name": "Computer Lab 4",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 103,
+      "name": "Computer Lab 5",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 104,
+      "name": "Computer Lab 6",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "C - Industrial Process Engineering"
+    },
+    {
+      "id": 105,
+      "name": "Computer Lab 7",
+      "type": "Laboratory",
+      "capacity": 24,
+      "section": "C - Industrial Process Engineering"
+    }
   ],
   "reservations": [
-    { "id": 1, "salleId": 1, "titre": "Cours Développement Web", "reservePar": "Hana Ben Dhafer", "date": "2026-11-25", "heureDebut": "09:00", "heureFin": "11:00" },
-    { "id": 2, "salleId": 3, "titre": "TP Angular", "reservePar": "Hana Ben Dhafer", "date": "2026-11-25", "heureDebut": "14:00", "heureFin": "16:00" },
-    { "id": 3, "salleId": 2, "titre": "Réunion pédagogique", "reservePar": "Admin Campus", "date": "2026-11-26", "heureDebut": "10:00", "heureFin": "12:00" }
+    {
+      "id": 1,
+      "roomId": 1,
+      "title": "Web Development Lecture",
+      "reservedBy": "Hana Ben Dhafer",
+      "date": "2026-11-25",
+      "startTime": "09:00",
+      "endTime": "11:00"
+    },
+    {
+      "id": 2,
+      "roomId": 29,
+      "title": "Angular Practical",
+      "reservedBy": "Hana Ben Dhafer",
+      "date": "2026-11-25",
+      "startTime": "14:00",
+      "endTime": "16:00"
+    },
+    {
+      "id": 3,
+      "roomId": 37,
+      "title": "Teaching Meeting",
+      "reservedBy": "Campus Admin",
+      "date": "2026-11-26",
+      "startTime": "10:00",
+      "endTime": "12:00"
+    }
   ]
 }

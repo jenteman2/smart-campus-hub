@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <!-- gear -->
+  <g transform="translate(400,200)" fill="#ffffff" fill-opacity="0.95">
+    <path d="M0 -110 L24 -78 L62 -86 L72 -48 L110 -38 L92 -4 L110 34 L72 44 L62 82 L24 74 L0 108 L-24 74 L-62 82 L-72 44 L-110 34 L-92 -4 L-110 -38 L-72 -48 L-62 -86 L-24 -78 Z"/>
+    <circle r="58" fill="#f59e0b"/>
+    <circle r="34" fill="#ffffff" fill-opacity="0.95"/>
+  </g>
+  <!-- wrench hint -->
+  <g stroke="#ffffff" stroke-opacity="0.25" stroke-width="10" fill="none" stroke-linecap="round">
+    <path d="M80 80 Q120 120 200 120"/>
+    <path d="M600 320 Q680 280 720 200"/>
+  </g>
+</svg>

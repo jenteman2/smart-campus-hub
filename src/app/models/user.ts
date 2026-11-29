@@ -1,7 +1,11 @@
+/** A user of the campus hub. */
 export interface User {
   id: number;
-  nom: string;
+  name: string;
   email: string;
-  motDePasse: string;
-  role: 'etudiant' | 'enseignant' | 'administrateur';
+  password: string;
+  role: UserRole;
 }
+
+/** Roles available in the app. */
+export type UserRole = 'student' | 'teacher' | 'administrator';
