@@ -1,14 +1,13 @@
 import { NgClass } from '@angular/common';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { Announcement, AnnouncementCategory } from '../../models/announcement';
 import { AnnouncementApi } from '../../services/announcement-api';
 import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-announcements',
-  imports: [FormsModule, NgClass, RouterLink],
+  imports: [FormsModule, NgClass],
   styleUrl: './announcements.css',
   templateUrl: './announcements.html',
 })
@@ -33,29 +32,33 @@ export class Announcements {
   formAuthor = '';
   formDate = '';
 
-  /** Load announcements and prepare the form. */
   constructor() {
     this.resetForm();
     this.loadAnnouncements();
   }
 
-  /** Currently signed-in user. */
   get user() {
     return this.auth.user();
   }
 
-  /** Teachers and administrators can manage announcements. */
   get canManage(): boolean {
     const role = this.user?.role;
     return role === 'teacher' || role === 'administrator';
   }
 
-  /** Today's date for new announcements. */
-  get today(): string {
-    return new Date().toISOString().slice(0, 10);
+  get isAdmin(): boolean {
+    return this.auth.hasRole('administrator');
   }
 
-  /** Search, filter and sort announcements client-side. */
+  canEdit(announcement: Announcement): boolean {
+    return this.isAdmin || announcement.author === this.user?.name;
+  }
+
+  get today(): string {
+    const now = new Date();
+    return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
+
   get filteredAnnouncements(): Announcement[] {
     const query = this.search.trim().toLowerCase();
     const result = this.announcements.filter((announcement: Announcement) => {
@@ -72,12 +75,10 @@ export class Announcements {
     );
   }
 
-  /** Number of announcements currently displayed. */
   get announcementCount(): number {
     return this.filteredAnnouncements.length;
   }
 
-  /** Load announcements from json-server. */
   loadAnnouncements(): void {
     this.announcementApi.getAnnouncements().subscribe({
       next: (data: Announcement[]) => {
@@ -92,7 +93,6 @@ export class Announcements {
     });
   }
 
-  /** Add or update an announcement depending on the form mode. */
   saveAnnouncement(): void {
     if (this.editing) {
       const updated: Announcement = {
@@ -144,8 +144,10 @@ export class Announcements {
     }
   }
 
-  /** Fill the form with the announcement to edit. */
   startEdit(announcement: Announcement): void {
+    if (!this.canEdit(announcement)) {
+      return;
+    }
     this.editing = true;
     this.editedId = announcement.id;
     this.title = announcement.title;
@@ -156,12 +158,10 @@ export class Announcements {
     this.message = '';
   }
 
-  /** Cancel the current edit. */
   cancelEdit(): void {
     this.resetForm();
   }
 
-  /** Reset the form to its initial state. */
   resetForm(): void {
     this.editing = false;
     this.editedId = 0;
@@ -172,8 +172,10 @@ export class Announcements {
     this.formDate = this.today;
   }
 
-  /** Delete an announcement after confirmation. */
   deleteAnnouncement(announcement: Announcement): void {
+    if (!this.canEdit(announcement)) {
+      return;
+    }
     if (!confirm(`Are you sure you want to delete "${announcement.title}"?`)) {
       return;
     }
@@ -193,7 +195,6 @@ export class Announcements {
     });
   }
 
-  /** Badge color class for a category. */
   categoryClass(category: string): string {
     if (category === 'Exam') {
       return 'badge-exam';

@@ -48,6 +48,7 @@
 .stat-courses { border-top-color: var(--info); }
 .stat-rooms { border-top-color: var(--warning); }
 .stat-reservations { border-top-color: #7c3aed; }
+.stat-pending { border-top-color: var(--warning); }
 
 .bar-row {
   display: grid;

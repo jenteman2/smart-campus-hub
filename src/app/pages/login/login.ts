@@ -1,13 +1,13 @@
 import { NgClass } from '@angular/common';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { User } from '../../models/user';
 import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, NgClass],
+  imports: [FormsModule, NgClass, RouterLink],
   styleUrl: './login.css',
   templateUrl: './login.html',
 })
@@ -21,7 +21,12 @@ export class Login {
   message = '';
   typeMessage = '';
 
-  /** Sign in with the form credentials. */
+  constructor() {
+    if (this.auth.isLoggedIn()) {
+      this.router.navigate(['/home']);
+    }
+  }
+
   signIn(f: NgForm): void {
     if (f.invalid) {
       return;

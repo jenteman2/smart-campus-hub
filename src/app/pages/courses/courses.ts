@@ -1,7 +1,8 @@
 import { NgClass, NgStyle } from '@angular/common';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Course, CourseLevel } from '../../models/course';
+import { Course, CourseLevel, COURSE_LEVELS, WeekDay, WEEK_DAYS } from '../../models/course';
+import { User } from '../../models/user';
 import { AuthService } from '../../services/auth';
 import { CourseApi } from '../../services/course-api';
 
@@ -18,6 +19,9 @@ export class Courses {
   private cdr = inject(ChangeDetectorRef);
 
   courses: Course[] = [];
+  teachers: User[] = [];
+  levels: CourseLevel[] = COURSE_LEVELS;
+  days: WeekDay[] = WEEK_DAYS;
   message = '';
   typeMessage = '';
   search = '';
@@ -25,36 +29,83 @@ export class Courses {
   editing = false;
   editedCourseId = 0;
 
-  /** Reactive form to add or edit a course. */
   form = this.fb.nonNullable.group({
     title: ['', [Validators.required]],
     teacher: ['', [Validators.required]],
     level: ['' as CourseLevel | '', [Validators.required]],
     credits: [1, [Validators.required, Validators.min(1), Validators.max(10)]],
-    description: ['', [Validators.required, Validators.minLength(10)]]
+    description: ['', [Validators.required, Validators.minLength(10)]],
+    day: ['Monday' as WeekDay, [Validators.required]],
+    startTime: ['', [Validators.required]],
+    endTime: ['', [Validators.required]],
+    room: ['', [Validators.required]]
   });
 
-  /** Load courses on startup. */
   constructor() {
     this.loadCourses();
+    this.auth.getUsers().subscribe({
+      next: (data: User[]) => {
+        this.teachers = data;
+        this.cdr.markForCheck();
+      },
+      error: () => {}
+    });
   }
 
-  /** Only administrators can manage courses. */
+  get user() {
+    return this.auth.user();
+  }
+
   get isAdmin(): boolean {
     return this.auth.hasRole('administrator');
   }
 
-  /** Search by title and filter by level. */
+  get isTeacher(): boolean {
+    return this.auth.hasRole('teacher');
+  }
+
+  get isStudent(): boolean {
+    return this.auth.hasRole('student');
+  }
+
+  get teacherOptions(): string[] {
+    const names = [
+      ...this.teachers.filter((user: User) => user.role === 'teacher').map((user: User) => user.name),
+      this.form.controls.teacher.value.trim()
+    ];
+
+    return [...new Set(names)]
+      .filter((name: string) => name !== '')
+      .sort((a: string, b: string) => a.localeCompare(b));
+  }
+
   get filteredCourses(): Course[] {
     const query = this.search.trim().toLowerCase();
+    const signedInName = this.user?.name.trim().toLowerCase() ?? '';
+    const year = this.user?.year;
+
     return this.courses.filter((course: Course) => {
       const matches = query === '' || course.title.toLowerCase().includes(query);
-      const levelOk = this.levelFilter === 'All' || course.level === this.levelFilter;
-      return matches && levelOk;
+      const roleOk = this.isTeacher
+        ? course.teacher.trim().toLowerCase() === signedInName
+        : this.isStudent
+          ? !!year && course.level === year
+          : true;
+      const levelOk = this.isStudent || this.levelFilter === 'All' || course.level === this.levelFilter;
+      return matches && roleOk && levelOk;
     });
   }
 
-  /** Pick an illustrative image for a course. */
+  get hasTimetable(): boolean {
+    return this.filteredCourses.some((course: Course) => !!course.startTime && !!course.endTime);
+  }
+
+  timetableForDay(day: WeekDay): Course[] {
+    return this.filteredCourses
+      .filter((course: Course) => course.day === day)
+      .sort((a: Course, b: Course) => a.startTime.localeCompare(b.startTime));
+  }
+
   courseImage(course: Course): string {
     const text = `${course.title} ${course.description}`.toLowerCase();
     if (/lab|computer|network|programming|web|angular|database|algorithm/.test(text)) {
@@ -66,7 +117,28 @@ export class Courses {
     return '/images/classroom.svg';
   }
 
-  /** Load courses from json-server. */
+  changeYear(year: string): void {
+    const current = this.user;
+    if (!current || !year) {
+      return;
+    }
+
+    this.auth.updateUser({ ...current, year: year as CourseLevel }).subscribe({
+      next: (saved) => {
+        this.auth.setUser(saved);
+        this.levelFilter = 'All';
+        this.typeMessage = 'success';
+        this.message = `Your year is now ${saved.year}.`;
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.typeMessage = 'error';
+        this.message = 'Unable to save your year. Please start json-server.';
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
   loadCourses(): void {
     this.courseApi.getCourses().subscribe({
       next: (data: Course[]) => {
@@ -81,7 +153,6 @@ export class Courses {
     });
   }
 
-  /** Add or update a course. */
   saveCourse(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -90,8 +161,36 @@ export class Courses {
 
     const values = this.form.getRawValue();
 
+    if (values.endTime <= values.startTime) {
+      this.typeMessage = 'error';
+      this.message = 'End time must be after start time.';
+      return;
+    }
+
+    const conflict = this.courses.find((course: Course) =>
+      course.id !== this.editedCourseId &&
+      course.day === values.day &&
+      values.startTime < course.endTime &&
+      values.endTime > course.startTime &&
+      (course.teacher.trim().toLowerCase() === values.teacher.trim().toLowerCase() ||
+        course.level === values.level ||
+        (!!values.room && !!course.room && course.room.toLowerCase() === values.room.toLowerCase()))
+    );
+
+    if (conflict) {
+      this.typeMessage = 'error';
+      this.message = `This time slot conflicts with "${conflict.title}" for the same teacher, year or room.`;
+      return;
+    }
+
+    const courseData = {
+      ...values,
+      level: values.level as CourseLevel,
+      day: values.day as WeekDay
+    };
+
     if (this.editing) {
-      const updated: Course = { id: this.editedCourseId, ...values, level: values.level as CourseLevel };
+      const updated: Course = { id: this.editedCourseId, ...courseData };
       this.courseApi.updateCourse(updated).subscribe({
         next: () => {
           this.typeMessage = 'success';
@@ -107,7 +206,7 @@ export class Courses {
         }
       });
     } else {
-      const created: Omit<Course, 'id'> = { ...values, level: values.level as CourseLevel };
+      const created: Omit<Course, 'id'> = courseData;
       this.courseApi.addCourse(created).subscribe({
         next: () => {
           this.typeMessage = 'success';
@@ -125,7 +224,6 @@ export class Courses {
     }
   }
 
-  /** Fill the form with the course to edit. */
   startEdit(course: Course): void {
     this.editing = true;
     this.editedCourseId = course.id;
@@ -133,12 +231,10 @@ export class Courses {
     this.message = '';
   }
 
-  /** Cancel the current edit. */
   cancelEdit(): void {
     this.resetForm();
   }
 
-  /** Reset the reactive form. */
   resetForm(): void {
     this.editing = false;
     this.editedCourseId = 0;
@@ -147,11 +243,14 @@ export class Courses {
       teacher: '',
       level: '',
       credits: 1,
-      description: ''
+      description: '',
+      day: 'Monday',
+      startTime: '',
+      endTime: '',
+      room: ''
     });
   }
 
-  /** Delete a course after confirmation. */
   deleteCourse(course: Course): void {
     if (!confirm(`Are you sure you want to delete "${course.title}"?`)) {
       return;

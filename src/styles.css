@@ -1,9 +1,3 @@
-/* =============================================================
-   Campus Hub — global design system (English)
-   Modern, responsive, image-rich styling shared across pages.
-   ============================================================= */
-
-/* ---- Design tokens ---- */
 :root {
   --bg: #f1f5f9;
   --surface: #ffffff;
@@ -39,7 +33,6 @@
   --font: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
 }
 
-/* ---- Reset ---- */
 * {
   box-sizing: border-box;
 }
@@ -56,7 +49,6 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  /* subtle dotted texture */
   background-image: url('/images/pattern.svg');
 }
 
@@ -94,7 +86,6 @@ p { margin: 0 0 12px; }
   background: rgba(79, 70, 229, 0.22);
 }
 
-/* ---- Layout ---- */
 main {
   min-height: calc(100vh - 180px);
   padding: 32px 0 8px;
@@ -131,7 +122,6 @@ main {
   margin: 0;
 }
 
-/* ---- Cards ---- */
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -146,7 +136,6 @@ main {
 
 .card.flush { padding: 0; overflow: hidden; }
 
-/* ---- Buttons ---- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -190,7 +179,6 @@ main {
 .btn-lg { padding: 13px 24px; font-size: 1rem; }
 .btn-block { width: 100%; }
 
-/* ---- Forms ---- */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -241,7 +229,6 @@ textarea { resize: vertical; }
   flex-wrap: wrap;
 }
 
-/* ---- Messages ---- */
 .message {
   padding: 13px 16px;
   border-radius: var(--radius-sm);
@@ -261,7 +248,6 @@ textarea { resize: vertical; }
   border-color: #fecaca;
 }
 
-/* ---- Tables ---- */
 .table-responsive { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
 
 table {
@@ -291,7 +277,6 @@ tbody tr { transition: background 0.15s ease; }
 tbody tr:hover { background: #f8fafc; }
 tbody tr:last-child td { border-bottom: none; }
 
-/* ---- Badges ---- */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -313,8 +298,11 @@ tbody tr:last-child td { border-bottom: none; }
 .badge-classroom { background: var(--info-bg); color: #1d4ed8; border-color: #bfdbfe; }
 .badge-laboratory { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
 .badge-study { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+.badge-schedule { background: var(--info-bg); color: #1d4ed8; border-color: #bfdbfe; }
+.badge-approved { background: var(--success-bg); color: #047857; border-color: #a7f3d0; text-transform: capitalize; }
+.badge-pending { background: var(--warning-bg); color: #c2410c; border-color: #fed7aa; text-transform: capitalize; }
+.badge-rejected { background: var(--danger-bg); color: #b91c1c; border-color: #fecaca; text-transform: capitalize; }
 
-/* ---- Misc ---- */
 .filters {
   display: flex;
   gap: 12px;
@@ -330,9 +318,6 @@ tbody tr:last-child td { border-bottom: none; }
 .empty { color: var(--muted); font-style: italic; padding: 18px; text-align: center; }
 .meta { color: var(--muted); font-size: 0.85rem; }
 
-/* =============================================================
-   Responsive
-   ============================================================= */
 @media (max-width: 768px) {
   .form-grid { grid-template-columns: 1fr; }
   .card { padding: 18px; }

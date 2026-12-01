@@ -1,10 +1,13 @@
-/** A booking of a room for a time slot. */
+export type ReservationStatus = 'pending' | 'approved' | 'rejected';
+
 export interface Reservation {
   id: number;
   roomId: number;
   title: string;
   reservedBy: string;
-  date: string; // ISO date (YYYY-MM-DD)
-  startTime: string; // HH:mm
-  endTime: string; // HH:mm
+  date: string;
+  startTime: string;
+  endTime: string;
+  status: ReservationStatus;
+  decisionNote?: string;
 }

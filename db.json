@@ -19,7 +19,8 @@
       "name": "Sami Trabelsi",
       "email": "student@campus.tn",
       "password": "student123",
-      "role": "student"
+      "role": "student",
+      "year": "Year 2"
     }
   ],
   "announcements": [
@@ -54,6 +55,14 @@
       "category": "Exam",
       "author": "Hana Ben Dhafer",
       "date": "2026-11-05"
+    },
+    {
+      "id": 5,
+      "title": "RDV ",
+      "content": "rendez vous tirage",
+      "category": "Exam",
+      "author": "Campus Admin",
+      "date": "2026-12-01"
     }
   ],
   "courses": [
@@ -63,7 +72,11 @@
       "teacher": "Hana Ben Dhafer",
       "level": "Year 3",
       "credits": 6,
-      "description": "HTML, CSS, JavaScript and Angular for building modern applications."
+      "description": "HTML, CSS, JavaScript and Angular for building modern applications.",
+      "day": "Monday",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "room": "B01"
     },
     {
       "id": 2,
@@ -71,7 +84,11 @@
       "teacher": "Mohamed Ali",
       "level": "Year 1",
       "credits": 5,
-      "description": "Fundamentals of algorithms, complexity, lists, stacks and queues."
+      "description": "Fundamentals of algorithms, complexity, lists, stacks and queues.",
+      "day": "Tuesday",
+      "startTime": "08:00",
+      "endTime": "10:00",
+      "room": "B02"
     },
     {
       "id": 3,
@@ -79,7 +96,11 @@
       "teacher": "Leila Khelifa",
       "level": "Year 2",
       "credits": 4,
-      "description": "Relational modeling, SQL and database design."
+      "description": "Relational modeling, SQL and database design.",
+      "day": "Wednesday",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "room": "B101"
     },
     {
       "id": 4,
@@ -87,7 +108,11 @@
       "teacher": "Karim Sassi",
       "level": "Year 2",
       "credits": 3,
-      "description": "TCP/IP protocols, addressing and network architecture."
+      "description": "TCP/IP protocols, addressing and network architecture.",
+      "day": "Thursday",
+      "startTime": "11:00",
+      "endTime": "13:00",
+      "room": "B102"
     },
     {
       "id": 5,
@@ -95,7 +120,47 @@
       "teacher": "Sonia Mejri",
       "level": "Year 1",
       "credits": 2,
-      "description": "Logic, sets, graphs and mathematical proofs."
+      "description": "Logic, sets, graphs and mathematical proofs.",
+      "day": "Friday",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "room": "A01"
+    },
+    {
+      "id": 6,
+      "title": "Mobile Development",
+      "teacher": "Hana Ben Dhafer",
+      "level": "Year 2",
+      "credits": 4,
+      "description": "Building Android and cross-platform mobile applications.",
+      "day": "Monday",
+      "startTime": "14:00",
+      "endTime": "16:00",
+      "room": "B103"
+    },
+    {
+      "id": 7,
+      "title": "Introduction to Programming",
+      "teacher": "Hana Ben Dhafer",
+      "level": "Year 1",
+      "credits": 3,
+      "description": "Programming fundamentals with variables, loops and functions.",
+      "day": "Tuesday",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "room": "B03"
+    },
+    {
+      "title": "angular",
+      "teacher": "Hana Ben Dhafer",
+      "level": "Year 1",
+      "credits": 2,
+      "description": "rattrapage",
+      "day": "Tuesday",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "room": "B104",
+      "id": 8
     }
   ],
   "rooms": [
@@ -843,7 +908,8 @@
       "reservedBy": "Hana Ben Dhafer",
       "date": "2026-11-25",
       "startTime": "09:00",
-      "endTime": "11:00"
+      "endTime": "11:00",
+      "status": "approved"
     },
     {
       "id": 2,
@@ -852,7 +918,8 @@
       "reservedBy": "Hana Ben Dhafer",
       "date": "2026-11-25",
       "startTime": "14:00",
-      "endTime": "16:00"
+      "endTime": "16:00",
+      "status": "approved"
     },
     {
       "id": 3,
@@ -861,7 +928,59 @@
       "reservedBy": "Campus Admin",
       "date": "2026-11-26",
       "startTime": "10:00",
-      "endTime": "12:00"
+      "endTime": "12:00",
+      "status": "approved"
+    },
+    {
+      "id": 4,
+      "roomId": 30,
+      "title": "Web Development Practical",
+      "reservedBy": "Hana Ben Dhafer",
+      "date": "2026-12-10",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "roomId": 99,
+      "title": "Process Engineering Lab",
+      "reservedBy": "Hana Ben Dhafer",
+      "date": "2026-12-12",
+      "startTime": "08:00",
+      "endTime": "10:00",
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "roomId": 31,
+      "title": "Old Network Session",
+      "reservedBy": "Hana Ben Dhafer",
+      "date": "2026-12-05",
+      "startTime": "13:00",
+      "endTime": "15:00",
+      "status": "rejected",
+      "decisionNote": "Room already allocated to another class."
+    },
+    {
+      "roomId": 1,
+      "title": "Web Development",
+      "reservedBy": "Hana Ben Dhafer",
+      "date": "2027-12-04",
+      "startTime": "13:04",
+      "endTime": "17:04",
+      "status": "pending",
+      "id": 7
+    },
+    {
+      "roomId": 18,
+      "title": "exam",
+      "reservedBy": "Campus Admin",
+      "date": "2026-12-08",
+      "startTime": "08:45",
+      "endTime": "10:45",
+      "status": "approved",
+      "id": 8
     }
   ]
 }

@@ -1,43 +1,43 @@
 # Campus Hub
 
-Campus Hub is a small web campus application for **ISET Kelibia**, built with **Angular 22** (standalone components) and **json-server** as a fake REST API. Everything in the app is in English.
+Campus Hub is a faculty portal for **ISET Kelibia**, built with **Angular 22** (standalone components) and **json-server** as a fake REST API. The interface is in English.
 
 ## Features
 
+### Visitor (not signed in)
+
+- Home page with campus presentation and latest announcements.
+- Read announcements.
+- Sign in or create a student account.
+
 ### Student
 
-- View announcements, courses, classrooms and reservations.
-- See the latest announcements on the home page.
+- Choose an academic year (Year 1, Year 2, Year 3); the choice is saved to the account.
+- See only the courses for the selected year, with day, time and room.
+- View a weekly timetable.
 - Search, filter and sort announcements.
+- View approved room reservations.
 
 ### Teacher
 
-- Everything a student can do.
-- Add, edit and delete announcements.
-- Book a classroom / lab (with time-slot conflict detection).
-- Delete their own reservations.
+- See only the courses assigned to them, with day, time and room.
+- View a weekly teaching timetable.
+- Add, edit and delete their own announcements.
+- Request a classroom / lab booking; an administrator must approve it.
+- See the status of their booking requests and delete their own reservations.
+- Course title suggestions come from their own courses.
 
 ### Administrator
 
-- Everything a teacher can do.
-- Add, edit and delete courses.
-- Delete all reservations.
-- View the dashboard (statistics and CSS bars).
+- Manage courses (year, teacher, credits, schedule, room) with time-conflict checks.
+- Add teacher accounts from the **Users** page; view and delete non-admin accounts.
+- Approve or reject teacher booking requests, with an optional rejection reason.
+- Manage all announcements and reservations.
+- Dashboard with statistics, pending approvals, and activity charts.
 
-### Visitor (not signed in)
+## Academic structure
 
-- Home page, course list, classroom list and reservations.
-- A message invites signing in to view announcements.
-
-## Classrooms & sections
-
-Every academic section has classrooms plus **7 computer labs** (Computer Lab 1–7). The classroom name prefix depends on the section:
-
-- **Computer Science (INF)** — classrooms **B01–B14** and **B101–B114**
-- **Mechanical Engineering (A)** — classrooms **A01–A14** and **A101–A114**
-- **Industrial Process Engineering (C)** — classrooms **C01–C14** and **C101–C114**
-
-Sections:
+Every section has classrooms plus **7 computer labs** (Computer Lab 1–7). Room name prefixes:
 
 | Section | Name | Room prefix |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ Sections:
 | teacher | teacher@campus.tn | teacher123 |
 | student | student@campus.tn | student123 |
 
-> Passwords are stored in plain text in `db.json`: this is a simulated login for a course project, with no real security.
+> Passwords are stored in plain text in `db.json`. This is a simulated login for a course project, with no real backend security. Route guards and role checks are client-side only.
 
 ## Run the project
 
@@ -75,7 +75,7 @@ npm run api
 npm start
 ```
 
-Then open [http://localhost:4200](http://localhost:4200). The API is available at [http://localhost:3000](http://localhost:3000) (for example `http://localhost:3000/rooms`).
+Then open [http://localhost:4200](http://localhost:4200). The API is available at [http://localhost:3000](http://localhost:3000).
 
 To build the project:
 
@@ -90,15 +90,16 @@ campus-hub/
 ├── db.json                     # json-server data (users, announcements, courses, rooms, reservations)
 ├── public/
 │   ├── favicon.ico
-│   └── images/                 # app images (SVG): hero, classrooms, labs, sections, logo…
+│   └── images/                 # SVG images: hero, classrooms, labs, sections, logo…
 └── src/
-    ├── styles.css              # global design system (tokens, buttons, cards, tables, forms, images, responsive)
+    ├── styles.css              # global design system
     └── app/
         ├── app.ts / app.html   # root component: header, router-outlet, footer
         ├── app.config.ts       # provideRouter + provideHttpClient
-        ├── app.routes.ts       # all application routes
+        ├── app.routes.ts       # routes with auth/admin guards
+        ├── guards/             # authGuard, adminGuard
         ├── models/             # TypeScript interfaces (user, announcement, course, room, reservation)
         ├── services/           # HTTP access (announcement-api, course-api, room-api, reservation-api, auth)
         ├── layout/             # header and footer components
-        └── pages/              # login, home, announcements, courses, rooms, dashboard
+        └── pages/              # home, login, register, announcements, courses, rooms, dashboard, users
 ```

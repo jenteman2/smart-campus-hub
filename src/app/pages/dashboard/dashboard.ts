@@ -1,5 +1,6 @@
 import { NgClass, NgStyle } from '@angular/common';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Announcement } from '../../models/announcement';
 import { Course } from '../../models/course';
 import { Reservation } from '../../models/reservation';
@@ -12,7 +13,7 @@ import { RoomApi } from '../../services/room-api';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [NgClass, NgStyle],
+  imports: [NgClass, NgStyle, RouterLink],
   styleUrl: './dashboard.css',
   templateUrl: './dashboard.html',
 })
@@ -32,25 +33,24 @@ export class Dashboard {
   typeMessage = '';
   levels = ['Year 1', 'Year 2', 'Year 3'];
 
-  /** Load all data needed by the dashboard. */
   constructor() {
     if (this.isAdmin) {
       this.loadData();
     }
   }
 
-  /** Dashboard is reserved for administrators. */
   get isAdmin(): boolean {
     return this.auth.hasRole('administrator');
   }
 
-  // ---- Simple statistics ----
   get totalAnnouncements(): number { return this.announcements.length; }
   get totalCourses(): number { return this.courses.length; }
   get totalRooms(): number { return this.rooms.length; }
   get totalReservations(): number { return this.reservations.length; }
+  get pendingReservations(): Reservation[] {
+    return this.reservations.filter((reservation: Reservation) => reservation.status === 'pending');
+  }
 
-  /** Highest number of reservations for a single room. */
   get maxReservationsPerRoom(): number {
     let maximum = 1;
     for (const room of this.rooms) {
@@ -59,7 +59,6 @@ export class Dashboard {
     return maximum;
   }
 
-  /** Highest number of courses for a single level. */
   get maxCoursesPerLevel(): number {
     let maximum = 1;
     for (const level of this.levels) {
@@ -68,7 +67,6 @@ export class Dashboard {
     return maximum;
   }
 
-  /** Load announcements, courses, rooms and reservations. */
   loadData(): void {
     this.announcementApi.getAnnouncements().subscribe({
       next: (data: Announcement[]) => { this.announcements = data; this.cdr.markForCheck(); },
@@ -91,34 +89,28 @@ export class Dashboard {
     });
   }
 
-  /** Show an error message if json-server is stopped. */
   showError(): void {
     this.typeMessage = 'error';
     this.message = 'Unable to load statistics. Please start json-server.';
     this.cdr.markForCheck();
   }
 
-  /** Count reservations for a room. */
   countReservations(roomId: number): number {
     return this.reservations.filter((reservation: Reservation) => reservation.roomId === roomId).length;
   }
 
-  /** Bar width (percentage) for a room. */
   roomPercentage(roomId: number): number {
     return (this.countReservations(roomId) / this.maxReservationsPerRoom) * 100;
   }
 
-  /** Count courses for a level. */
   countLevel(level: string): number {
     return this.courses.filter((course: Course) => course.level === level).length;
   }
 
-  /** Bar width (percentage) for a level. */
   levelPercentage(level: string): number {
     return (this.countLevel(level) / this.maxCoursesPerLevel) * 100;
   }
 
-  /** Bar color based on usage. */
   barClass(value: number): string {
     if (value >= 4) return 'bar-high';
     if (value >= 2) return 'bar-medium';

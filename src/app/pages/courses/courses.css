@@ -52,6 +52,52 @@
 .course-card p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
 .course-card .actions { margin-top: auto; padding-top: 10px; }
 
+.schedule {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--info);
+  font-weight: 600;
+}
+
+.timetable {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.timetable-day {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  background: var(--surface-2);
+}
+
+.timetable-day h3 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  color: var(--brand-ink);
+}
+
+.timetable-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border-left: 3px solid var(--brand);
+  font-size: 0.85rem;
+}
+
+.timetable-item .time {
+  color: var(--info);
+  font-weight: 700;
+}
+
 @media (max-width: 768px) {
   .courses-grid { grid-template-columns: 1fr; }
+  .timetable { grid-template-columns: 1fr; }
 }

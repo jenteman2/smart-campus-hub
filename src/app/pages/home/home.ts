@@ -21,29 +21,24 @@ export class Home {
   message = '';
   typeMessage = '';
 
-  /** Load announcements for the home page. */
   constructor() {
     this.loadAnnouncements();
   }
 
-  /** Currently signed-in user. */
   get user(): User | null {
     return this.auth.user();
   }
 
-  /** Role of the signed-in user. */
   get role(): string {
     return this.user?.role ?? '';
   }
 
-  /** Newest announcements first, keep the 3 most recent. */
   get latestAnnouncements(): Announcement[] {
     return [...this.announcements]
       .sort((a, b) => b.date.localeCompare(a.date))
       .slice(0, 3);
   }
 
-  /** Load announcements from json-server. */
   loadAnnouncements(): void {
     this.announcementApi.getAnnouncements().subscribe({
       next: (data: Announcement[]) => {
@@ -58,7 +53,6 @@ export class Home {
     });
   }
 
-  /** Badge color class for an announcement category. */
   categoryClass(category: string): string {
     if (category === 'Exam') {
       return 'badge-exam';

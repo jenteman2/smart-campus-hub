@@ -1,0 +1,102 @@
+<section class="login-page">
+  <div class="login-card card">
+    <div class="login-brand">
+      <img src="/images/logo.svg" alt="" width="44" height="44" />
+      <h1>Create account</h1>
+    </div>
+    <p class="subtitle">Register as a student to access Campus Hub.</p>
+
+    <form #f="ngForm" (ngSubmit)="register(f)">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          placeholder="Your full name"
+          [(ngModel)]="name"
+          required
+          minlength="2"
+          #nameField="ngModel"
+        />
+        @if (nameField.invalid && (nameField.touched || f.submitted)) {
+          <p class="error field-error">Please enter your full name.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="you@campus.tn"
+          [(ngModel)]="email"
+          required
+          email
+          #emailField="ngModel"
+        />
+        @if (emailField.invalid && (emailField.touched || f.submitted)) {
+          <p class="error field-error">Please enter a valid email address.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="year">Your year</label>
+        <select id="year" name="year" [(ngModel)]="year" required #yearField="ngModel">
+          <option value="">Choose your year</option>
+          @for (level of levels; track level) {
+            <option [value]="level">{{ level }}</option>
+          }
+        </select>
+        @if (yearField.invalid && (yearField.touched || f.submitted)) {
+          <p class="error field-error">Please select your year.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="At least 4 characters"
+          [(ngModel)]="password"
+          required
+          minlength="6"
+          #passwordField="ngModel"
+        />
+        @if (passwordField.invalid && (passwordField.touched || f.submitted)) {
+          <p class="error field-error">Password must be at least 6 characters long.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm password</label>
+        <input
+          id="confirmPassword"
+          name="confirmPassword"
+          type="password"
+          placeholder="Repeat your password"
+          [(ngModel)]="confirmPassword"
+          required
+          #confirmField="ngModel"
+        />
+        @if (confirmField.invalid && (confirmField.touched || f.submitted)) {
+          <p class="error field-error">Please confirm your password.</p>
+        }
+        @if (confirmField.touched && password !== confirmPassword) {
+          <p class="error field-error">Passwords do not match.</p>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" [disabled]="f.invalid">Create account</button>
+    </form>
+
+    @if (message) {
+      <p class="message" [ngClass]="typeMessage">{{ message }}</p>
+    }
+
+    <p class="auth-switch">Already have an account? <a routerLink="/login">Sign in</a></p>
+  </div>
+</section>

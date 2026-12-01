@@ -1,5 +1,4 @@
 <section class="container page">
-  <!-- Hero -->
   <div class="hero">
     <img class="hero-image" src="/images/hero-campus.svg" alt="Illustration of the university campus" />
     <div class="hero-overlay"></div>
@@ -15,7 +14,7 @@
             <p>Publish announcements, book a classroom and keep track of your courses from your space.</p>
           }
           @case ('administrator') {
-            <p>Manage announcements, courses and classrooms, and review the admin dashboard.</p>
+            <p>Manage courses, teachers and classrooms, review booking requests and check the dashboard.</p>
           }
           @default {
             <p>Welcome to the ISET Kelibia campus portal.</p>
@@ -32,7 +31,6 @@
     </div>
   </div>
 
-  <!-- Quick links -->
   <div class="quick-grid">
     <a class="quick-card" routerLink="/announcements">
       <img src="/images/section-inf.svg" alt="" class="quick-image" />
@@ -41,23 +39,24 @@
         <p>Campus news, exams and events.</p>
       </div>
     </a>
-    <a class="quick-card" routerLink="/courses">
-      <img src="/images/classroom.svg" alt="" class="quick-image" />
-      <div class="quick-body">
-        <h3>Courses</h3>
-        <p>Explore programs and teachers.</p>
-      </div>
-    </a>
-    <a class="quick-card" routerLink="/rooms">
-      <img src="/images/lab.svg" alt="" class="quick-image" />
-      <div class="quick-body">
-        <h3>Classrooms</h3>
-        <p>Find and book rooms & labs.</p>
-      </div>
-    </a>
+    @if (user) {
+      <a class="quick-card" routerLink="/courses">
+        <img src="/images/classroom.svg" alt="" class="quick-image" />
+        <div class="quick-body">
+          <h3>Courses</h3>
+          <p>Explore programs and teachers.</p>
+        </div>
+      </a>
+      <a class="quick-card" routerLink="/rooms">
+        <img src="/images/lab.svg" alt="" class="quick-image" />
+        <div class="quick-body">
+          <h3>Classrooms</h3>
+          <p>Find and book rooms & labs.</p>
+        </div>
+      </a>
+    }
   </div>
 
-  <!-- Latest announcements -->
   <div class="card">
     <div class="section-header">
       <h2>Latest announcements</h2>

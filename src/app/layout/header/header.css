@@ -64,6 +64,28 @@
   background: rgba(56, 189, 248, 0.18);
 }
 
+.nav-approvals {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(234, 88, 12, 0.18);
+  color: #fed7aa;
+}
+
+.approval-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--warning, #ea580c);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
 .session {
   display: inline-flex;
   align-items: center;

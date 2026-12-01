@@ -7,6 +7,5 @@ import { Component } from '@angular/core';
   templateUrl: './footer.html',
 })
 export class Footer {
-  /** Current year for the copyright notice. */
   year = new Date().getFullYear();
 }

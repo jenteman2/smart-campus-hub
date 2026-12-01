@@ -32,6 +32,12 @@
         <p class="value">{{ totalReservations }}</p>
         <p class="legend">Total reservations</p>
       </article>
+      <article class="stat-card stat-pending">
+        <div class="stat-icon">⏳</div>
+        <h2>Pending approvals</h2>
+        <p class="value">{{ pendingReservations.length }}</p>
+        <p class="legend"><a routerLink="/rooms">Review requests</a></p>
+      </article>
     </div>
 
     <div class="card">

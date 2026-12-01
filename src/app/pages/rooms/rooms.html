@@ -6,7 +6,6 @@
     <p class="message" [ngClass]="typeMessage">{{ message }}</p>
   }
 
-  <!-- Section banners -->
   <div class="sections-grid">
     @for (section of sections; track section) {
       <button
@@ -24,6 +23,9 @@
   @if (canReserve) {
     <div class="card">
       <h2>Book a room</h2>
+      @if (isTeacher) {
+        <p class="hint">Your request will be reviewed by an administrator before the room is confirmed.</p>
+      }
 
       <form [formGroup]="form" (ngSubmit)="reserve()" class="form-grid">
         <div class="field field-wide">
@@ -41,7 +43,14 @@
 
         <div class="field">
           <label for="title">Reservation title</label>
-          <input id="title" type="text" formControlName="title" />
+          <input id="title" type="text" formControlName="title" list="myCourseTitles" autocomplete="off" />
+          @if (isTeacher) {
+            <datalist id="myCourseTitles">
+              @for (title of myCourseTitles; track title) {
+                <option [value]="title"></option>
+              }
+            </datalist>
+          }
           @if (form.controls.title.touched && form.controls.title.hasError('required')) {
             <p class="error field-error">Title is required.</p>
           }
@@ -72,7 +81,9 @@
         </div>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn-success" [disabled]="form.invalid">Book</button>
+          <button type="submit" class="btn btn-success" [disabled]="form.invalid">
+            {{ isAdmin ? 'Confirm booking' : 'Request booking' }}
+          </button>
         </div>
       </form>
     </div>
@@ -120,7 +131,33 @@
   </div>
 
   <div class="card">
-    <h2>Reservations</h2>
+    <div class="section-header">
+      <h2>Reservations</h2>
+      <span class="counter">
+        @if (isAdmin && pendingCount > 0) {
+          <span class="badge badge-pending">{{ pendingCount }} awaiting approval</span>
+        } @else {
+          Total: {{ visibleReservations.length }}
+        }
+      </span>
+    </div>
+
+    @if (isAdmin && pendingCount > 0) {
+      <p class="hint">Review the pending requests below and approve or reject them.</p>
+    }
+
+    <div class="filters">
+      <select [(ngModel)]="statusFilter" aria-label="Filter by reservation status">
+        <option value="all">All requests</option>
+        <option value="pending">Pending</option>
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+        @if (isTeacher || isAdmin) {
+          <option value="mine">My bookings</option>
+        }
+      </select>
+    </div>
+
     <div class="table-responsive">
       <table>
         <thead>
@@ -131,19 +168,30 @@
             <th>Start</th>
             <th>End</th>
             <th>Reserved by</th>
+            <th>Status</th>
             <th>Actions</th>
           </tr>
         </thead>
         <tbody>
-          @for (reservation of reservations; track reservation.id) {
-            <tr>
+          @for (reservation of visibleReservations; track reservation.id) {
+            <tr [ngClass]="{ 'pending-row': reservation.status === 'pending' }">
               <td>{{ roomName(reservation.roomId) }}</td>
-              <td>{{ reservation.title }}</td>
+              <td>
+                {{ reservation.title }}
+                @if (reservation.decisionNote) {
+                  <span class="decision-note">{{ reservation.decisionNote }}</span>
+                }
+              </td>
               <td>{{ reservation.date }}</td>
               <td>{{ reservation.startTime }}</td>
               <td>{{ reservation.endTime }}</td>
               <td>{{ reservation.reservedBy }}</td>
+              <td><span class="badge" [ngClass]="statusClass(reservation.status)">{{ reservation.status }}</span></td>
               <td class="actions">
+                @if (canDecide(reservation)) {
+                  <button type="button" class="btn btn-success btn-sm" (click)="decideReservation(reservation, 'approved')">Approve</button>
+                  <button type="button" class="btn btn-warning btn-sm" (click)="decideReservation(reservation, 'rejected')">Reject</button>
+                }
                 @if (canDelete(reservation)) {
                   <button type="button" class="btn btn-danger btn-sm" (click)="deleteReservation(reservation)">Delete</button>
                 }
@@ -151,7 +199,7 @@
             </tr>
           } @empty {
             <tr>
-              <td colspan="7" class="empty">No reservations.</td>
+              <td colspan="8" class="empty">No reservations.</td>
             </tr>
           }
         </tbody>

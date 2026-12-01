@@ -8,7 +8,6 @@ export class RoomApi {
   private http = inject(HttpClient);
   private apiUrl = 'http://localhost:3000/rooms';
 
-  /** Get all rooms. */
   getRooms(): Observable<Room[]> {
     return this.http.get<Room[]>(this.apiUrl);
   }

@@ -8,10 +8,17 @@
     <nav class="nav" aria-label="Main navigation">
       <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
       <a routerLink="/announcements" routerLinkActive="active">Announcements</a>
-      <a routerLink="/courses" routerLinkActive="active">Courses</a>
-      <a routerLink="/rooms" routerLinkActive="active">Classrooms</a>
+
+      @if (user) {
+        <a routerLink="/courses" routerLinkActive="active">Courses</a>
+        <a routerLink="/rooms" routerLinkActive="active">Classrooms</a>
+      }
 
       @if (role === 'administrator') {
+        @if (pendingCount > 0) {
+          <a routerLink="/rooms" class="nav-approvals">Approvals <span class="approval-count">{{ pendingCount }}</span></a>
+        }
+        <a routerLink="/users" routerLinkActive="active">Users</a>
         <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
       }
 
@@ -20,6 +27,9 @@
       } @else {
         <span class="session">
           <span class="session-name">Hi, {{ user.name }}</span>
+          @if (role === 'student' && user.year) {
+            <span class="badge badge-classroom">{{ user.year }}</span>
+          }
           <span class="badge" [ngClass]="badgeClass">
             @switch (role) {
               @case ('student') { Student }

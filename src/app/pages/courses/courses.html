@@ -1,6 +1,22 @@
 <section class="container page">
-  <h1>Courses</h1>
-  <p class="subtitle">Discover the courses offered at ISET Kelibia.</p>
+  <h1>
+    @if (isTeacher) { My Courses }
+    @else if (isStudent) { My Classes }
+    @else { Courses }
+  </h1>
+  <p class="subtitle">
+    @if (isTeacher) {
+      Your assigned courses and weekly teaching schedule.
+    } @else if (isStudent) {
+      @if (user?.year) {
+        Courses and class times for {{ user?.year }}.
+      } @else {
+        Select your year to see your courses and class times.
+      }
+    } @else {
+      Discover the courses offered at ISET Kelibia.
+    }
+  </p>
 
   @if (message) {
     <p class="message" [ngClass]="typeMessage">{{ message }}</p>
@@ -21,22 +37,27 @@
 
         <div class="field">
           <label for="teacher">Teacher</label>
-          <input id="teacher" type="text" formControlName="teacher" />
+          <select id="teacher" formControlName="teacher">
+            <option value="">Choose a teacher</option>
+            @for (name of teacherOptions; track name) {
+              <option [value]="name">{{ name }}</option>
+            }
+          </select>
           @if (form.controls.teacher.touched && form.controls.teacher.hasError('required')) {
             <p class="error field-error">Teacher is required.</p>
           }
         </div>
 
         <div class="field">
-          <label for="level">Level</label>
+          <label for="level">Year</label>
           <select id="level" formControlName="level">
-            <option value="">Choose a level</option>
-            <option value="Year 1">Year 1</option>
-            <option value="Year 2">Year 2</option>
-            <option value="Year 3">Year 3</option>
+            <option value="">Choose a year</option>
+            @for (level of levels; track level) {
+              <option [value]="level">{{ level }}</option>
+            }
           </select>
           @if (form.controls.level.touched && form.controls.level.hasError('required')) {
-            <p class="error field-error">Level is required.</p>
+            <p class="error field-error">Year is required.</p>
           }
         </div>
 
@@ -48,6 +69,39 @@
           }
           @if (form.controls.credits.touched && (form.controls.credits.hasError('min') || form.controls.credits.hasError('max'))) {
             <p class="error field-error">Credits must be between 1 and 10.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="day">Day</label>
+          <select id="day" formControlName="day">
+            @for (day of days; track day) {
+              <option [value]="day">{{ day }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="room">Room</label>
+          <input id="room" type="text" formControlName="room" placeholder="e.g. B01" />
+          @if (form.controls.room.touched && form.controls.room.hasError('required')) {
+            <p class="error field-error">Room is required.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="startTime">Start time</label>
+          <input id="startTime" type="time" formControlName="startTime" />
+          @if (form.controls.startTime.touched && form.controls.startTime.hasError('required')) {
+            <p class="error field-error">Start time is required.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="endTime">End time</label>
+          <input id="endTime" type="time" formControlName="endTime" />
+          @if (form.controls.endTime.touched && form.controls.endTime.hasError('required')) {
+            <p class="error field-error">End time is required.</p>
           }
         </div>
 
@@ -77,12 +131,21 @@
   <div class="card">
     <div class="filters">
       <input type="text" [(ngModel)]="search" placeholder="Search by title" aria-label="Search courses" />
-      <select [(ngModel)]="levelFilter" aria-label="Filter by level">
-        <option value="All">All levels</option>
-        <option value="Year 1">Year 1</option>
-        <option value="Year 2">Year 2</option>
-        <option value="Year 3">Year 3</option>
-      </select>
+      @if (isStudent) {
+        <select id="studentYear" [ngModel]="user?.year" (ngModelChange)="changeYear($event)" aria-label="Choose your year">
+          <option value="">Select your year</option>
+          @for (level of levels; track level) {
+            <option [value]="level">{{ level }}</option>
+          }
+        </select>
+      } @else {
+        <select [(ngModel)]="levelFilter" aria-label="Filter by year">
+          <option value="All">All years</option>
+          @for (level of levels; track level) {
+            <option [value]="level">{{ level }}</option>
+          }
+        </select>
+      }
     </div>
 
     <div class="courses-grid">
@@ -106,6 +169,11 @@
               </span>
             </div>
             <p class="meta"><span class="badge badge-classroom">{{ course.level }}</span> · {{ course.teacher }}</p>
+            <p class="schedule">
+              <span class="badge badge-schedule">{{ course.day }}</span>
+              {{ course.startTime }} – {{ course.endTime }}
+              @if (course.room) { · Room {{ course.room }} }
+            </p>
             <p>{{ course.description }}</p>
 
             @if (isAdmin) {
@@ -121,4 +189,34 @@
       }
     </div>
   </div>
+
+  @if (hasTimetable) {
+    <div class="card">
+      <div class="section-header">
+        <h2>Weekly timetable</h2>
+        <span class="counter">{{ filteredCourses.length }} courses</span>
+      </div>
+      <div class="timetable">
+        @for (day of days; track day) {
+          <div class="timetable-day">
+            <h3>{{ day }}</h3>
+            @for (course of timetableForDay(day); track course.id) {
+              <div class="timetable-item">
+                <strong>{{ course.title }}</strong>
+                <span class="time">{{ course.startTime }} – {{ course.endTime }}</span>
+                @if (!isStudent) {
+                  <span class="meta">{{ course.level }} · {{ course.teacher }}</span>
+                }
+                @if (course.room) {
+                  <span class="meta">Room {{ course.room }}</span>
+                }
+              </div>
+            } @empty {
+              <p class="meta">No classes</p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
 </section>

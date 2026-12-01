@@ -1,0 +1,76 @@
+<section class="container page">
+  <h1>User management</h1>
+  <p class="subtitle">Create teacher accounts and review all campus accounts.</p>
+
+  @if (message) {
+    <p class="message" [ngClass]="typeMessage">{{ message }}</p>
+  }
+
+  <div class="card">
+    <h2>Add a teacher</h2>
+    <form #f="ngForm" (ngSubmit)="addTeacher(f)" class="form-grid">
+      <div class="field">
+        <label for="name">Full name (optional)</label>
+        <input id="name" name="name" type="text" placeholder="Generated from email if empty" [(ngModel)]="name" />
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="teacher@campus.tn" [(ngModel)]="email" required email #emailField="ngModel" />
+        @if (emailField.invalid && (emailField.touched || f.submitted)) {
+          <p class="error field-error">Please enter a valid email address.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="At least 4 characters" [(ngModel)]="password" required minlength="6" #passwordField="ngModel" />
+        @if (passwordField.invalid && (passwordField.touched || f.submitted)) {
+          <p class="error field-error">Password must be at least 6 characters long.</p>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success" [disabled]="f.invalid">Add teacher</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="section-header">
+      <h2>Accounts</h2>
+      <span class="counter">Total: {{ users.length }}</span>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users; track user.id) {
+            <tr>
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td><span class="badge" [ngClass]="roleClass(user.role)">{{ user.role }}</span></td>
+              <td class="actions">
+                @if (canDelete(user)) {
+                  <button type="button" class="btn btn-danger btn-sm" (click)="deleteUser(user)">Delete</button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="empty">No accounts.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
